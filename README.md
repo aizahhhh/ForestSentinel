@@ -2,6 +2,9 @@
 
 > **Turning raw satellite fire alerts in the Amazon into easy-to-read hotspot maps, charts, downloadable reports, and wildlife-safety insights.**
 
+🌐 **Live Web Dashboard:** [https://forest-sentinel-rho.vercel.app/](https://forest-sentinel-rho.vercel.app/)  
+💻 **GitHub Repository:** [https://github.com/aizahhhh/ForestSentinel](https://github.com/aizahhhh/ForestSentinel)
+
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)
 ![Database](https://img.shields.io/badge/Database-Supabase%20Postgres-3ECF8E?logo=supabase)
 ![Fire Data](https://img.shields.io/badge/Fire%20Data-NASA%20FIRMS-red)
