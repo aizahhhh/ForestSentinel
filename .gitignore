@@ -1,0 +1,76 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
+secrets/*.json
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Data files & generated outputs
+data/raw/*.csv
+data/processed/
+reports/*.pdf
+reports/pdf/
+logs/*.log
+
+# Track verified reports, charts, and maps for live production deployment
+!reports/*.json
+!reports/*.md
+!reports/charts/**
+!reports/conservation/**
+
+
+# Tracked documentation assets
+!docs/assets/*.png
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
