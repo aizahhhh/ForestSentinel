@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
 from forestsentinel.config import Config, load_config
+from forestsentinel.csv_export import export_and_verify_cleaned_csv
 from forestsentinel.extractor import ExtractionError, FirmsExtractor
 from forestsentinel.supabase_client import SupabaseClient, SupabaseConfigError
 from forestsentinel.pdf_report import build_etl_pdf, try_build
@@ -112,6 +113,13 @@ class ForestSentinelETL:
                 etl_run_id=run_id,
             )
 
+            # Export cleaned & validated records to CSV and verify reload
+            logger.info("Exporting cleaned & validated records to CSV and verifying reload...")
+            csv_verification = export_and_verify_cleaned_csv(
+                valid_records=valid_records,
+                output_dir=self.config.processed_data_dir,
+            )
+
             # Combine all rejected records for storage and auditing
             all_rejections = cleaning_rejections + pydantic_rejections
 
@@ -164,6 +172,8 @@ class ForestSentinelETL:
                 "day_range": self.config.day_range,
                 "database_project": self.config.database_project,
                 "raw_csv_saved_at": str(raw_csv_path),
+                "cleaned_csv_path": csv_verification["filepath"],
+                "csv_verification": csv_verification,
                 "counts": counts,
                 "rejected_sample": all_rejections[:5],
             }

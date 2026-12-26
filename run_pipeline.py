@@ -88,6 +88,7 @@ def main() -> int:
     rejected = counts.get("cleaning_rejections", 0) + counts.get("pydantic_rejections", 0)
     skipped = counts.get("skipped_existing_records", 0)
     md_report = summary.get("md_report_path", "N/A")
+    csv_ver = summary.get("csv_verification", {})
 
     print("\n" + "=" * 70)
     print("ForestSentinel ETL completed successfully.")
@@ -100,6 +101,19 @@ def main() -> int:
     print("Database: Supabase (Postgres)")
     print(f"Tables: fire_detections, rejected_records, etl_runs")
     print(f"Report: {md_report}")
+    if csv_ver:
+        print("-" * 70)
+        print("Cleaned CSV Export & Reload Verification:")
+        print(f"  CSV Path: {csv_ver.get('filepath', 'N/A')}")
+        print(f"  Original DataFrame rows: {csv_ver.get('original_row_count', 0)}")
+        print(f"  Reloaded DataFrame rows: {csv_ver.get('reloaded_row_count', 0)}")
+        print(f"  Row counts match: {csv_ver.get('row_counts_match', False)}")
+        print(f"  Expected columns present: {csv_ver.get('expected_columns_present', False)}")
+        print(f"  Unwanted 'Unnamed: 0' column present: {csv_ver.get('has_unnamed_index', False)}")
+        print(f"  Verification status: {'PASSED' if csv_ver.get('verification_passed') else 'FAILED'}")
+        print("  Preview (.head()):")
+        for line in str(csv_ver.get("preview", "")).splitlines():
+            print(f"    {line}")
     print("=" * 70 + "\n")
 
     return 0

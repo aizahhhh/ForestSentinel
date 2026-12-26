@@ -38,6 +38,11 @@ class Config:
     gbif_request_timeout_seconds: int = 30
 
     @property
+    def processed_data_dir(self) -> Path:
+        """Directory for cleaned, validated datasets (e.g. cleaned_fire_detections.csv)."""
+        return self.base_dir / "data" / "processed"
+
+    @property
     def database_project(self) -> str:
         """Supabase project reference (the subdomain of SUPABASE_URL), shown in reports."""
         return self.supabase_url.split("//", 1)[-1].split(".", 1)[0]
@@ -249,12 +254,13 @@ def load_config(env_path: Optional[Path | str] = None, base_dir: Optional[Path] 
 
     # Define directories and ensure they exist
     raw_data_dir = base_dir / "data" / "raw"
+    processed_data_dir = base_dir / "data" / "processed"
     reports_dir = base_dir / "reports"
     conservation_reports_dir = reports_dir / "conservation"
     logs_dir = base_dir / "logs"
     secrets_dir = base_dir / "secrets"
 
-    for d in (raw_data_dir, reports_dir, conservation_reports_dir, logs_dir, secrets_dir):
+    for d in (raw_data_dir, processed_data_dir, reports_dir, conservation_reports_dir, logs_dir, secrets_dir):
         d.mkdir(parents=True, exist_ok=True)
 
     return Config(
