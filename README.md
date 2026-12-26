@@ -136,22 +136,23 @@ python -m venv .venv
   ```bash
   source .venv/bin/activate
   ```
-Then install the required libraries:
+Then install the required libraries for running the local ETL/EDA pipelines, dashboard, and tests:
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 ```
+*(For lightweight Vercel serverless deployment of the web dashboard only, `requirements.txt` is used automatically by Vercel.)*
 
 ### Step 3: Set Up Your `.env` Keys
 Copy `.env.example` to `.env`:
 - **Windows:** `copy .env.example .env`
 - **Mac / Linux:** `cp .env.example .env`
 
-Open `.env` and fill in your keys:
+Open `.env` and fill in your keys (loaded and validated via **Pydantic Settings** — `BaseSettings` + `SettingsConfigDict` — with OS environment variables taking precedence over `.env`):
 - `NASA_FIRMS_MAP_KEY` — Free key from [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/api/map_key)
 - `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` — From your Supabase project settings (run [`supabase/schema.sql`](supabase/schema.sql) once in Supabase SQL Editor to create the tables)
 - `IUCN_API_TOKEN` — Optional (leave blank if you don't have one)
 
-*(Your `.env` file is listed in `.gitignore`, so your secret keys will never be uploaded to GitHub.)*
+*(Your `.env` file is listed in `.gitignore`, so your secret keys will never be uploaded to GitHub. In Vercel Production, `.env` is not required — configure `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in Vercel Project Settings → Environment Variables.)*
 
 ### Step 4: Run the Pipelines & Open the Web Dashboard
 Run each stage in order (or just launch the dashboard to view existing reports & run stages from the UI):
@@ -187,7 +188,8 @@ ForestSentinel/
 ├── run_analysis.py               # Runs Part 2 (EDA, charts, Folium map)
 ├── run_conservation_analysis.py  # Runs Part 3 (GBIF wildlife exposure)
 ├── vercel.json                   # Vercel cloud deployment settings
-├── requirements.txt              # Python libraries needed
+├── requirements.txt              # Lightweight web-dashboard dependencies (Vercel)
+├── requirements-dev.txt          # Full local dependencies (ETL, EDA, maps, tests)
 ├── .env.example                  # Template for API keys
 ├── api/index.py                  # Vercel entry point
 ├── supabase/schema.sql           # Database table setup SQL

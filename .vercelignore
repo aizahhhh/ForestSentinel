@@ -12,6 +12,7 @@ secrets
 scripts
 tests
 data/raw
+data/processed
 logs
 .pytest_cache
 reports/pdf
