@@ -5,7 +5,9 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
+from forestsentinel.analysis_reporter import build_eda_questions_summary
 from forestsentinel.analyzer import FireActivityAnalyzer
+from forestsentinel.priority_scoring import PriorityScorer
 
 
 @pytest.fixture
@@ -223,3 +225,22 @@ def test_window_is_anchored_on_latest_pull_date():
     analyzer = FireActivityAnalyzer(df, window_days=5)
 
     assert analyzer.df["detection_key"].tolist() == ["in_pull", "in_pull_2"]
+
+
+def test_structured_eda_questions_use_pandas_aggregations(sample_fire_df: pd.DataFrame):
+    """Verify EDA questions and frp_by_satellite are computed from actual data."""
+    analyzer = FireActivityAnalyzer(sample_fire_df)
+    eda = analyzer.run_full_eda()
+    assert "NOAA-21" in eda["intensity"]["frp_by_satellite"]
+    assert eda["intensity"]["frp_by_satellite"]["NOAA-21"]["max"] == 30.0
+
+    scorer = PriorityScorer(grid_size_degrees=0.25)
+    enriched = scorer.assign_grid_cells(analyzer.df)
+    grid_df, _ = scorer.compute_grid_metrics(enriched)
+
+    qa_list = build_eda_questions_summary(eda, grid_df)
+    assert len(qa_list) == 4
+    assert "grid_" in qa_list[0]["answer"]
+    assert "30.0 MW" in qa_list[1]["answer"]
+    assert "Daytime ('D'): 2" in qa_list[2]["answer"]
+    assert "2026-09-26" in qa_list[3]["answer"]

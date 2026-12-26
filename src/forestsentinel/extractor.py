@@ -26,7 +26,11 @@ class ExtractionError(Exception):
 
 
 class FirmsExtractor:
-    """Extractor for NASA FIRMS Area CSV API."""
+    """Extractor for the official NASA FIRMS Area CSV API.
+
+    Endpoint format:
+        https://firms.modaps.eosdis.nasa.gov/api/area/csv/{MAP_KEY}/{SOURCE}/{BBOX}/{DAY_RANGE}
+    """
 
     BASE_URL = "https://firms.modaps.eosdis.nasa.gov/api/area/csv"
 
@@ -36,7 +40,13 @@ class FirmsExtractor:
         self.timeout = timeout
 
     def build_url(self, redact_key: bool = False) -> str:
-        """Construct the NASA FIRMS Area API URL.
+        """Construct the NASA FIRMS Area CSV API URL with path parameters.
+
+        Path parameters:
+            1. map_key: NASA FIRMS MAP_KEY (redacted in logs)
+            2. source: Satellite data source (e.g. VIIRS_NOAA21_NRT)
+            3. bbox: Geographical bounding box (west,south,east,north)
+            4. day_range: Number of days to query (1-30)
 
         Args:
             redact_key: If True, replace the API key with a placeholder for safe logging.
@@ -45,22 +55,25 @@ class FirmsExtractor:
         return f"{self.BASE_URL}/{key_value}/{self.config.firms_source}/{self.config.amazon_bbox}/{self.config.day_range}"
 
     def extract(self, custom_output_dir: Optional[Path] = None) -> Tuple[Path, pd.DataFrame]:
-        """Download active-fire detections from NASA FIRMS API.
+        """Download active-fire detections from the NASA FIRMS Area API via HTTP GET.
 
-        Saves raw unedited CSV to the raw data directory with a timestamped filename,
-        and returns both the file path and parsed DataFrame.
+        Handles HTTP 200 success, HTTP 429 rate limits, HTTP 5xx server errors,
+        other non-200 HTTP errors, timeouts, connection errors, and malformed payloads
+        without automatic retries (to avoid compounding API rate-limit pressure).
+        Saves the raw unedited CSV to `data/raw/` with a timestamped filename and
+        returns both the file path and parsed DataFrame.
 
         Returns:
             Tuple[Path, pd.DataFrame]: (path_to_saved_raw_csv, parsed_dataframe)
 
         Raises:
             ExtractionError: If network connection fails, status code != 200,
-                             or response is an HTML/text error message.
+                             or response is empty/HTML/error text.
         """
         url = self.build_url(redact_key=False)
         safe_url = self.build_url(redact_key=True)
 
-        logger.info("Requesting active-fire detections from NASA FIRMS: %s", safe_url)
+        logger.info("Sending HTTP GET request to NASA FIRMS: %s", safe_url)
 
         try:
             response = requests.get(url, timeout=self.timeout)
@@ -77,7 +90,27 @@ class FirmsExtractor:
             logger.error(msg)
             raise ExtractionError(msg) from exc
 
-        # Check HTTP status code
+        # Explicitly classify non-200 HTTP responses
+        if response.status_code == 429:
+            retry_after = getattr(response, "headers", {}).get("Retry-After")
+            retry_note = f" Retry-After header: {retry_after}." if retry_after else ""
+            msg = (
+                f"NASA FIRMS API rate limit exceeded (HTTP status 429).{retry_note} "
+                f"Halting without automatic retries to avoid worsening API throttling. Endpoint: {safe_url}"
+            )
+            logger.error(msg)
+            raise ExtractionError(msg)
+
+        if 500 <= response.status_code < 600:
+            error_preview = response.text[:200].strip()
+            msg = (
+                f"NASA FIRMS API server error (HTTP status {response.status_code}).\n"
+                f"Response preview: {error_preview}\n"
+                f"Actionable note: Upstream NASA FIRMS service encountered a temporary 5xx failure. Retry later."
+            )
+            logger.error(msg)
+            raise ExtractionError(msg)
+
         if response.status_code != 200:
             error_preview = response.text[:200].strip()
             msg = (
@@ -89,9 +122,15 @@ class FirmsExtractor:
             raise ExtractionError(msg)
 
         raw_text = response.text
+        logger.info("NASA FIRMS API returned HTTP 200 OK (%d characters).", len(raw_text))
 
-        # Validate that response is CSV, not HTML or text error
+        # Validate that response is CSV, not empty, HTML, or text error
         stripped = raw_text.strip()
+        if not stripped:
+            msg = f"NASA FIRMS API returned an empty HTTP 200 response body from {safe_url}."
+            logger.error(msg)
+            raise ExtractionError(msg)
+
         lower_stripped = stripped.lower()
 
         if (

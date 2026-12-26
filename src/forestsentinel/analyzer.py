@@ -278,6 +278,16 @@ class FireActivityAnalyzer:
             )
             stats["frp_by_confidence"] = frp_by_conf
 
+        # FRP grouped by satellite platform
+        if "satellite" in self.df.columns:
+            frp_by_sat = (
+                self.df.groupby(self.df["satellite"].fillna("unknown"))["frp"]
+                .agg(mean="mean", median="median", max="max", count="count")
+                .round(2)
+                .to_dict(orient="index")
+            )
+            stats["frp_by_satellite"] = frp_by_sat
+
         return stats
 
     def analyze_confidence_and_sensors(self) -> Dict[str, Any]:

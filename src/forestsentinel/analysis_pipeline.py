@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Optional
 
-from forestsentinel.analysis_reporter import generate_analysis_report
+from forestsentinel.analysis_reporter import build_eda_questions_summary, generate_analysis_report
 from forestsentinel.analytics_repository import AnalyticsRepository, NoDataError
 from forestsentinel.analyzer import FireActivityAnalyzer
 from forestsentinel.config import Config, load_config
@@ -99,6 +99,8 @@ class ForestSentinelAnalysis:
         duration = round((datetime.now(timezone.utc) - start_time).total_seconds(), 2)
         logger.info("ForestSentinel Part 2 Analysis successfully completed in %.2fs!", duration)
 
+        eda_questions = build_eda_questions_summary(eda_results, grid_df)
+
         return {
             "records_analyzed": len(analyzer.df),
             "unique_dates_count": eda_results["overview"]["unique_detection_dates_count"],
@@ -106,6 +108,7 @@ class ForestSentinelAnalysis:
             "high_priority_cells": grid_metadata["high_priority_count"],
             "medium_priority_cells": grid_metadata["medium_priority_count"],
             "low_priority_cells": grid_metadata["low_priority_count"],
+            "eda_questions": eda_questions,
             "charts_directory": str(charts_dir),
             "map_path": str(artifacts["fire_activity_map"]),
             "json_report_path": str(json_report),

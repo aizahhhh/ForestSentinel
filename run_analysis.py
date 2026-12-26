@@ -90,6 +90,12 @@ def main() -> int:
     print(f"Charts directory: {results['charts_directory']}")
     print(f"Map: {results['map_path']}")
     print(f"Report: {results['md_report_path']}")
+    if results.get("eda_questions"):
+        print("-" * 72)
+        print("Structured EDA Findings:")
+        for qa in results["eda_questions"]:
+            print(f"  Q: {qa['question']}")
+            print(f"  A: {qa['answer']}")
     print("=" * 72 + "\n")
 
     return 0

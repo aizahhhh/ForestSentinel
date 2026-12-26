@@ -107,3 +107,28 @@ def test_validate_fire_records_isolates_bad_rows():
     assert rejected[0]["source_row_number"] == 2
     assert "Pydantic validation failed" in rejected[0]["rejection_reason"]
     assert "latitude" in rejected[0]["rejection_reason"]
+
+
+def test_validate_fire_records_reports_field_and_constraint_errors():
+    """Verify multiple field constraint failures identify exact field names and reasons."""
+    candidates = [
+        {
+            "detection_key": "bad_multi",
+            "latitude": -7.5,
+            "longitude": 210.0,  # > 180
+            "acq_datetime": datetime(2026, 9, 28, 14, 30, tzinfo=timezone.utc),
+            "acq_date": "2026-09-28",
+            "acq_time": "143",  # length < 4
+            "frp": -1.5,  # < 0
+            "source_row_number": 7,
+        }
+    ]
+
+    valid, rejected = validate_fire_records(candidates, etl_run_id="run_test_456")
+
+    assert valid == []
+    assert len(rejected) == 1
+    reason = rejected[0]["rejection_reason"]
+    assert "longitude" in reason
+    assert "acq_time" in reason
+    assert "frp" in reason

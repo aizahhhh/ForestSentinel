@@ -12,7 +12,7 @@ try:
     from forestsentinel.analysis_reporter import generate_analysis_report
     from forestsentinel.analytics_repository import AnalyticsRepository, NoDataError
     from forestsentinel.analyzer import FireActivityAnalyzer
-    from forestsentinel.config import Config, load_config
+    from forestsentinel.config import Config, Settings, load_config
     from forestsentinel.conservation_analyzer import ConservationAnalyzer
     from forestsentinel.conservation_pipeline import ConservationPipeline
     from forestsentinel.conservation_reporter import generate_conservation_report
@@ -35,6 +35,7 @@ except ImportError:  # pragma: no cover - allows lightweight serverless runtime 
 __all__ = [
     # Configuration
     "Config",
+    "Settings",
     "load_config",
     # Part 1: ETL Pipeline
     "FirmsExtractor",

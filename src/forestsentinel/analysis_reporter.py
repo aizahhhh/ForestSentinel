@@ -24,6 +24,106 @@ LIMITATION_STATEMENT = (
 )
 
 
+def build_eda_questions_summary(
+    eda_results: Dict[str, Any],
+    grid_df: pd.DataFrame,
+) -> List[Dict[str, str]]:
+    """Answer core Exploratory Data Analysis questions dynamically from Pandas outputs.
+
+    Every figure in the returned answers is computed from `eda_results` and `grid_df`
+    without hardcoded values.
+    """
+    ov = eda_results.get("overview", {}) or {}
+    temp = eda_results.get("temporal", {}) or {}
+    intensity = eda_results.get("intensity", {}) or {}
+    distributions = eda_results.get("distributions", {}) or {}
+
+    # Q1: Geographical areas with the highest number of fire detections
+    if not grid_df.empty and "detection_count" in grid_df.columns:
+        top_count_cells = grid_df.sort_values(
+            by=["detection_count", "priority_score"],
+            ascending=[False, False],
+        ).head(3)
+        cell_parts = [
+            f"{row['grid_id']} ({int(row['detection_count'])} detections, score {float(row['priority_score']):.1f})"
+            for _, row in top_count_cells.iterrows()
+        ]
+        q1_answer = f"Top grid cells by detection count: {', '.join(cell_parts)}."
+    else:
+        q1_answer = "No populated grid cells available in the current window."
+
+    # Q2: Satellite observations with the highest Fire Radiative Power (FRP)
+    top_obs = intensity.get("top_10_detections") or []
+    frp_by_sat = intensity.get("frp_by_satellite") or {}
+    if top_obs:
+        peak = top_obs[0]
+        sat_summary = ""
+        if frp_by_sat:
+            sat_bits = [
+                f"{sat}: mean {vals.get('mean', 'N/A')} MW, max {vals.get('max', 'N/A')} MW (n={vals.get('count', 0)})"
+                for sat, vals in frp_by_sat.items()
+            ]
+            sat_summary = " By satellite: " + "; ".join(sat_bits) + "."
+        q2_answer = (
+            f"Highest single observation: {peak.get('frp')} MW from {peak.get('satellite')} "
+            f"at ({peak.get('latitude')}, {peak.get('longitude')}) on {peak.get('acq_datetime')}.{sat_summary}"
+        )
+    elif intensity.get("frp_available"):
+        q2_answer = f"Peak FRP observed is {intensity.get('max_frp')} MW (mean {intensity.get('mean_frp')} MW)."
+    else:
+        q2_answer = "No FRP measurements are available in the current dataset."
+
+    # Q3: Variation by day vs. night
+    total = int(ov.get("total_records", 0) or 0)
+    day_cnt = int(ov.get("day_detections", 0) or 0)
+    night_cnt = int(ov.get("night_detections", 0) or 0)
+    if total > 0:
+        frp_dn = distributions.get("frp_by_daynight") or {}
+        dn_frp_note = ""
+        if frp_dn:
+            parts = [
+                f"{k}: median {vals.get('median')} MW / mean {vals.get('mean')} MW"
+                for k, vals in sorted(frp_dn.items())
+            ]
+            dn_frp_note = f" FRP by pass: {'; '.join(parts)}."
+        q3_answer = (
+            f"Daytime ('D'): {day_cnt} ({day_cnt / total:.1%}); "
+            f"Nighttime ('N'): {night_cnt} ({night_cnt / total:.1%}).{dn_frp_note}"
+        )
+    else:
+        q3_answer = "No day/night detections available."
+
+    # Q4: Daily fire detection trends
+    daily = temp.get("daily_detections") or {}
+    if daily:
+        peak_day = max(daily.items(), key=lambda item: item[1])
+        q4_answer = (
+            f"Trend: {temp.get('trend_summary', 'N/A')} — {temp.get('trend_explanation', '')} "
+            f"Peak day: {peak_day[0]} with {peak_day[1]} detections."
+        ).strip()
+    else:
+        q4_answer = "No daily detection counts available."
+
+    return [
+        {
+            "question": "Which geographical areas have the highest number of fire detections?",
+            "answer": q1_answer,
+        },
+        {
+            "question": "Which satellite observations have the highest fire radiative power (FRP)?",
+            "answer": q2_answer,
+        },
+        {
+            "question": "How do detections vary by day/night?",
+            "answer": q3_answer,
+        },
+        {
+            "question": "What are the daily fire detection trends?",
+            "answer": q4_answer,
+        },
+    ]
+
+
 def generate_analysis_report(
     eda_results: Dict[str, Any],
     grid_df: pd.DataFrame,
@@ -69,6 +169,8 @@ def generate_analysis_report(
             "score_explanation": str(row["score_explanation"]),
         })
 
+    eda_questions = build_eda_questions_summary(eda_results, grid_df)
+
     # Prepare complete payload
     payload: Dict[str, Any] = {
         "title": "ForestSentinel Fire Activity EDA & Priority-Zone Analysis Report",
@@ -80,6 +182,7 @@ def generate_analysis_report(
             "project_id": database_project,
         },
         "eda_results": eda_results,
+        "eda_questions_summary": eda_questions,
         "grid_metadata": grid_metadata,
         "top_hotspot_cells": top_grid_cells,
         "artifacts": {k: str(v) for k, v in artifact_paths.items()},
@@ -282,6 +385,17 @@ def generate_analysis_report(
         for note in notes:
             md_lines.append(f"- {note}")
         md_lines.append("")
+
+    md_lines.extend([
+        "---",
+        "",
+        "## 8. Structured EDA Questions & Data-Driven Answers",
+        "",
+    ])
+    for idx, qa in enumerate(eda_questions, 1):
+        md_lines.append(f"{idx}. **{qa['question']}**  ")
+        md_lines.append(f"   {qa['answer']}")
+    md_lines.append("")
 
     md_lines.extend([
         "> **CRITICAL SCIENTIFIC & OPERATIONAL LIMITATIONS:**  ",

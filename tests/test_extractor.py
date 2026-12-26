@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 import pytest
+import requests
 
 from forestsentinel.config import Config
 from forestsentinel.extractor import ExtractionError, FirmsExtractor
@@ -91,3 +92,67 @@ def test_extract_saves_raw_csv_and_returns_dataframe(mock_config: Config):
     assert df.iloc[0]["latitude"] == -7.1234
     # Ensure byte-for-byte server content was written to file
     assert csv_path.read_text(encoding="utf-8") == sample_csv
+
+
+def test_extract_handles_429_rate_limit_without_retrying(mock_config: Config):
+    extractor = FirmsExtractor(mock_config)
+
+    mock_resp = MagicMock()
+    mock_resp.status_code = 429
+    mock_resp.headers = {"Retry-After": "60"}
+    mock_resp.text = "Too Many Requests"
+
+    with patch("requests.get", return_value=mock_resp) as mock_get:
+        with pytest.raises(ExtractionError) as exc_info:
+            extractor.extract()
+
+    assert mock_get.call_count == 1
+    err = str(exc_info.value)
+    assert "429" in err
+    assert "rate limit" in err.lower()
+    assert "my_secret_key_123" not in err
+
+
+def test_extract_handles_500_server_error(mock_config: Config):
+    extractor = FirmsExtractor(mock_config)
+
+    mock_resp = MagicMock()
+    mock_resp.status_code = 503
+    mock_resp.text = "Service Unavailable"
+
+    with patch("requests.get", return_value=mock_resp):
+        with pytest.raises(ExtractionError) as exc_info:
+            extractor.extract()
+
+    err = str(exc_info.value)
+    assert "503" in err
+    assert "server error" in err.lower()
+
+
+def test_extract_handles_timeout_and_connection_error(mock_config: Config):
+    extractor = FirmsExtractor(mock_config, timeout=15)
+
+    with patch("requests.get", side_effect=requests.exceptions.Timeout("timed out")):
+        with pytest.raises(ExtractionError) as exc_info:
+            extractor.extract()
+    assert "timed out" in str(exc_info.value)
+    assert "my_secret_key_123" not in str(exc_info.value)
+
+    with patch("requests.get", side_effect=requests.exceptions.ConnectionError("dns failure")):
+        with pytest.raises(ExtractionError) as exc_info:
+            extractor.extract()
+    assert "Network connection error" in str(exc_info.value)
+    assert "my_secret_key_123" not in str(exc_info.value)
+
+
+def test_extract_handles_empty_response_body(mock_config: Config):
+    extractor = FirmsExtractor(mock_config)
+
+    mock_resp = MagicMock()
+    mock_resp.status_code = 200
+    mock_resp.text = "   \n  "
+
+    with patch("requests.get", return_value=mock_resp):
+        with pytest.raises(ExtractionError) as exc_info:
+            extractor.extract()
+    assert "empty HTTP 200 response" in str(exc_info.value)
