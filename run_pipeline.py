@@ -103,7 +103,7 @@ def main() -> int:
     print(f"Report: {md_report}")
     if csv_ver:
         print("-" * 70)
-        print("Cleaned CSV Export & Reload Verification:")
+        print("Cleaned CSV Export & Reload Verification (local run output; not persisted on Vercel):")
         print(f"  CSV Path: {csv_ver.get('filepath', 'N/A')}")
         print(f"  Original DataFrame rows: {csv_ver.get('original_row_count', 0)}")
         print(f"  Reloaded DataFrame rows: {csv_ver.get('reloaded_row_count', 0)}")

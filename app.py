@@ -251,7 +251,12 @@ def report_pdf(kind: str):
 
 @app.route("/reports/<kind>.csv")
 def report_csv(kind: str):
-    """Build a downloadable CSV report from the latest JSON reports."""
+    """Build a downloadable CSV summary report from the latest JSON reports.
+
+    Preserved for both localhost and Vercel production; note that the full cleaned
+    detection dataset (data/processed/cleaned_fire_detections.csv) is generated
+    locally by `python run_pipeline.py` and is not persistently stored on Vercel.
+    """
     from forestsentinel import csv_export
 
     if kind not in PDF_KINDS:
@@ -355,6 +360,7 @@ def run_stage(stage: str):
                 f"• Database: Supabase PostgreSQL ({db_proj})\n"
                 f"• Execution Mode: Production live-served state.\n"
                 f"• Background Worker: In production, ingestion pipelines run on scheduled cron workers / CLI.\n"
+                f"• Cleaned CSV Note: cleaned_fire_detections.csv is generated locally by `python run_pipeline.py` and is not persistently stored on Vercel; report downloads (/reports/*.csv) remain active.\n"
                 f"• Current Verified Telemetry: {n_records} NASA fire records, {n_cells} grid cells, {n_high} high-priority hotspots, {n_species} animal species.\n"
                 f"• All geospatial Folium layers, analytical figures, and PDF generators are active."
             ),

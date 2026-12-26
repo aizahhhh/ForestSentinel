@@ -62,7 +62,7 @@
     <div class="nav-actions">
       <div class="pulse-badge">
         <span class="pulse-dot"></span>
-        <span id="live-host">LIVE ON LOCALHOST</span>
+        <span id="live-host">LIVE DEPLOYMENT</span>
       </div>
       <button class="nav-burger" id="nav-burger" aria-label="Toggle navigation" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -119,7 +119,7 @@
         </div>
         <div class="meta-item">
           <span>Verification Status</span>
-          <strong class="ok">80/80 Tests Passing (100%)</strong>
+          <strong class="ok">87/87 Tests Passing (100%)</strong>
         </div>
       </div>
     </header>
@@ -457,6 +457,11 @@
             <a class="btn-secondary" href="/reports/biodiversity.pdf" target="_blank" rel="noopener"><span>↗</span> Preview</a>
           </div>
         </article>
+      </div>
+
+      <div class="method-note" style="margin-top: 20px;" data-reveal data-delay="120">
+        <span>📄</span>
+        <p><strong>CSV availability:</strong> The dashboard CSV buttons above (<code>/reports/project.csv</code>, <code>/reports/etl.csv</code>, <code>/reports/analysis.csv</code>, <code>/reports/biodiversity.csv</code>) work in both local and Vercel deployments. The full cleaned detection dataset (<code>data/processed/cleaned_fire_detections.csv</code>) is generated locally by <code>python run_pipeline.py</code> and is not persistently stored on Vercel (persistent detections live in Supabase Postgres).</p>
       </div>
     </section>
 

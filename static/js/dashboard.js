@@ -469,7 +469,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  $('#live-host').textContent = `LIVE ON ${location.host.toUpperCase()}`;
+  $('#live-host').textContent = 'LIVE DEPLOYMENT';
 
   /* ---------------------------------------------------------------------
      Hero: meta bar, ticker, KPI cards

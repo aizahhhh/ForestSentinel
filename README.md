@@ -11,7 +11,7 @@
 ![Validation](https://img.shields.io/badge/Validation-Pydantic%20v2-E92063?logo=pydantic)
 ![Biodiversity](https://img.shields.io/badge/Wildlife%20Data-GBIF%20API-green)
 ![Dashboard](https://img.shields.io/badge/Web%20App-Flask%20%2B%20Vercel-blueviolet?logo=flask)
-![Tests](https://img.shields.io/badge/Tests-82%20Passing-brightgreen?logo=pytest)
+![Tests](https://img.shields.io/badge/Tests-87%20Passing-brightgreen?logo=pytest)
 
 ---
 
@@ -46,7 +46,7 @@ flowchart LR
 
 | Part | Name | What It Does (Plain English) | Script |
 |---|---|---|---|
-| **Part 1** | **Data Collection (ETL)** | Downloads the last 5 days of Amazon fire data from NASA, cleans it with **Pandas**, checks every row with **Pydantic**, saves the raw data as a **CSV file**, and loads clean rows into **Supabase** (skipping duplicates). Bad rows are saved separately in `rejected_records`. | `run_pipeline.py` |
+| **Part 1** | **Data Collection (ETL)** | Downloads the last 5 days of Amazon fire data from NASA, cleans it with **Pandas**, checks every row with **Pydantic**, saves the raw data (`data/raw/`) and verified cleaned dataset (`data/processed/cleaned_fire_detections.csv` locally), and loads clean rows into **Supabase** (skipping duplicates). Bad rows are saved separately in `rejected_records`. | `run_pipeline.py` |
 | **Part 2** | **Fire Analysis (EDA)** | Checks data quality, calculates fire intensity (**FRP**) and temperature (**Brightness**) with outlier detection, tracks fires by **day, hour, and day vs. night**, ranks **0.25° map squares** (High / Medium / Low), and creates charts + an interactive map. | `run_analysis.py` |
 | **Part 3** | **Wildlife Exposure** | Takes the High and Medium fire squares and asks the **GBIF API** what animal species have been recorded there. Optionally checks **IUCN Red List** threat levels. Never stores exact animal coordinates. | `run_conservation_analysis.py` |
 | **Part 4** | **Web Dashboard** | Opens an interactive website showing all KPIs, charts, maps, pipeline controls, and **PDF + CSV report downloads**. Runs locally or on **Vercel**. | `app.py` |
@@ -67,7 +67,7 @@ From the latest saved run in `reports/` (Amazon pilot area `-62, -10, -58, -6`, 
 | **Median / Max Fire Power (FRP)** | **7.41 MW / 59.5 MW** | 18 high-intensity outliers detected using Tukey's IQR rule |
 | **GBIF wildlife records checked** | **540** | Across the 6 High/Medium fire squares |
 | **Unique animal species found** | **315** | Deduplicated by species ID; `0` exact coordinates stored |
-| **Automated tests** | **82 passing** | Verified offline with `pytest` |
+| **Automated tests** | **87 passing** | Verified offline with `pytest` |
 
 ---
 
@@ -165,14 +165,16 @@ Then open **`http://localhost:8000`** in your browser.
 
 From the **Reports** section on the dashboard, you can:
 - **Download PDF** (formatted Project, ETL, Analysis, or Biodiversity report)
-- **Download CSV** (spreadsheet-ready metrics, hotspot rankings, and wildlife grid summaries)
+- **Download CSV** (spreadsheet-ready metrics, hotspot rankings, and wildlife grid summaries via `/reports/*.csv` on both localhost and Vercel)
 - **Preview PDF** directly in your browser
+
+> **Local Cleaned CSV vs. Vercel Production:** Running `python run_pipeline.py` locally generates `data/processed/cleaned_fire_detections.csv` using `DataFrame.to_csv(index=False)` and verifies it with `pd.read_csv()`. Because Vercel uses an ephemeral/read-only serverless filesystem, `cleaned_fire_detections.csv` is generated locally by `python run_pipeline.py` and is **not** persistently stored on Vercel. Persistent fire detection rows live in **Supabase Postgres**, and the web dashboard's `/reports/<kind>.csv` report downloads remain active in production.
 
 ### Step 5: Run Automated Tests
 ```bash
 python -m pytest -v
 ```
-All **82 tests** run completely offline (no internet or API keys needed).
+All **87 tests** run completely offline (no internet or API keys needed).
 
 ---
 
@@ -191,12 +193,16 @@ ForestSentinel/
 ├── supabase/schema.sql           # Database table setup SQL
 ├── templates/dashboard.html      # Web dashboard HTML page
 ├── static/                       # CSS, JS, favicon, and fallback maps/images
-├── data/raw/                     # Raw CSV files downloaded from NASA FIRMS
+├── data/
+│   ├── raw/                      # Raw CSV files downloaded from NASA FIRMS
+│   └── processed/                # cleaned_fire_detections.csv (generated locally by run_pipeline.py; not stored on Vercel)
 ├── reports/                      # Generated JSON, Markdown, PDF, charts, and maps
 ├── src/forestsentinel/           # Core Python modules:
+│   ├── config.py                 #   Environment config & directory paths
 │   ├── extractor.py              #   Downloads NASA FIRMS CSV via requests
 │   ├── transformer.py            #   Cleans data with pandas & creates SHA-256 keys
 │   ├── schemas.py                #   Validates every row with Pydantic v2
+│   ├── pipeline.py               #   Orchestrates ETL, local CSV verification & Supabase load
 │   ├── supabase_client.py        #   Saves clean & rejected rows to Supabase
 │   ├── analyzer.py               #   Runs EDA (distributions, outliers, day/night)
 │   ├── priority_scoring.py       #   Ranks 0.25° grid squares (High/Medium/Low)
@@ -205,8 +211,8 @@ ForestSentinel/
 │   ├── iucn_client.py            #   Optional IUCN Red List API v4 check
 │   ├── conservation_*.py         #   Part 3 analysis, scoring, charts & privacy rules
 │   ├── pdf_report.py             #   Builds downloadable PDF reports (ReportLab)
-│   └── csv_export.py             #   Builds downloadable CSV reports
-└── tests/                        # 82 offline automated tests (pytest)
+│   └── csv_export.py             #   Builds production /reports/*.csv downloads & local cleaned CSV export/verification
+└── tests/                        # 87 offline automated tests (pytest)
 ```
 
 ---

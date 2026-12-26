@@ -113,7 +113,8 @@ class ForestSentinelETL:
                 etl_run_id=run_id,
             )
 
-            # Export cleaned & validated records to CSV and verify reload
+            # Export cleaned & validated records locally to data/processed/cleaned_fire_detections.csv
+            # and verify reload (local ETL output; not persistently stored on Vercel)
             logger.info("Exporting cleaned & validated records to CSV and verifying reload...")
             csv_verification = export_and_verify_cleaned_csv(
                 valid_records=valid_records,
