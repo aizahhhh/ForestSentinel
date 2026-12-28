@@ -1,0 +1,52 @@
+{
+  "run_id": "run_20261228_070140_6fe112",
+  "status": "completed",
+  "started_at": "2026-12-28T07:01:40.588550+00:00",
+  "finished_at": "2026-12-28T07:01:41.799604+00:00",
+  "duration_seconds": 1.21,
+  "api_source": "VIIRS_NOAA21_NRT",
+  "study_bbox": "-62.0,-10.0,-58.0,-6.0",
+  "day_range": 5,
+  "database_project": "advspndbkxswkloufnbu",
+  "raw_csv_saved_at": "/home/runner/work/ForestSentinel/ForestSentinel/data/raw/firms_20261228_070141.csv",
+  "cleaned_csv_path": "/home/runner/work/ForestSentinel/ForestSentinel/data/processed/cleaned_fire_detections.csv",
+  "csv_verification": {
+    "filepath": "/home/runner/work/ForestSentinel/ForestSentinel/data/processed/cleaned_fire_detections.csv",
+    "original_row_count": 19,
+    "reloaded_row_count": 19,
+    "row_counts_match": true,
+    "expected_columns_present": true,
+    "has_unnamed_index": false,
+    "columns": [
+      "detection_key",
+      "latitude",
+      "longitude",
+      "acq_datetime",
+      "acq_date",
+      "acq_time",
+      "satellite",
+      "instrument",
+      "confidence",
+      "frp",
+      "bright_ti4",
+      "bright_ti5",
+      "daynight",
+      "source_row_number",
+      "ingested_at",
+      "etl_run_id"
+    ],
+    "preview": "                                                   detection_key  latitude  longitude              acq_datetime   acq_date  acq_time satellite instrument confidence   frp  bright_ti4  bright_ti5 daynight  source_row_number                      ingested_at                 etl_run_id\n383f63463c86f00b2bc7c45fa7d40d15d6e6aa08490e42db74fc92dc2818cdeb  -9.51487  -59.77415 2026-12-24T16:37:00+00:00 2026-12-24      1637       N21      VIIRS          n  7.52      331.77      287.69        D                  1 2026-12-28T07:01:41.386115+00:00 run_20261228_070140_6fe112\n1fb35267222c399dba3763797ee23bbc4c7ed447c426df3d4da874fd29e05403  -9.51308  -59.77804 2026-12-24T16:37:00+00:00 2026-12-24      1637       N21      VIIRS          n 14.82      341.84      287.85        D                  2 2026-12-28T07:01:41.386177+00:00 run_20261228_070140_6fe112\n798c3b3524952ace0dea82fc48f558926c27a69b51b70ade48986d6f4a9d4bdd  -9.37962  -61.48836 2026-12-25T18:00:00+00:00 2026-12-25      1800       N21      VIIRS          n  7.23      340.71      297.09        D                  3 2026-12-28T07:01:41.386198+00:00 run_20261228_070140_6fe112\n72920b640836ac3077e735511688f3062b8f535186521a1e6e2ee2d699b1101b  -9.12461  -58.92910 2026-12-25T18:00:00+00:00 2026-12-25      1800       N21      VIIRS          n  4.09      336.71      293.91        D                  4 2026-12-28T07:01:41.386216+00:00 run_20261228_070140_6fe112\n5fcfe4fd30adc5c0b5481485d1b7b96b8895be99a29e67e4ae9c40165847885c  -9.88906  -58.26904 2026-12-26T17:41:00+00:00 2026-12-26      1741       N21      VIIRS          n 16.10      344.57      296.81        D                  5 2026-12-28T07:01:41.386233+00:00 run_20261228_070140_6fe112",
+    "verification_passed": true
+  },
+  "counts": {
+    "raw_rows_extracted": 19,
+    "exact_duplicates_removed": 0,
+    "cleaning_rejections": 0,
+    "pydantic_rejections": 0,
+    "valid_records": 19,
+    "inserted_records": 0,
+    "skipped_existing_records": 19,
+    "saved_rejections": 0
+  },
+  "rejected_sample": []
+}
