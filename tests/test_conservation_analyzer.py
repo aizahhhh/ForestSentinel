@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 import pandas as pd
 import pytest
 
@@ -147,7 +147,7 @@ def test_end_to_end_analysis_run(mock_clients):
         }
     ])
 
-    # GBIF returns 2 records
+    # GBIF returns three distinct assessment outcomes: live, cached, and unavailable.
     gbif.fetch_occurrences_for_cells.return_value = pd.DataFrame([
         {
             "grid_id": "cell_high",
@@ -168,7 +168,17 @@ def test_end_to_end_analysis_run(mock_clients):
             "class": "Mammalia",
             "family": "Tapiridae",
             "observation_year": 2021,
-        }
+        },
+        {
+            "grid_id": "cell_high",
+            "taxon_key": 303,
+            "scientific_name": "Unknown species",
+            "common_name": None,
+            "kingdom": "Animalia",
+            "class": "Mammalia",
+            "family": "Unknownidae",
+            "observation_year": 2022,
+        },
     ])
 
     # IUCN enrichment
@@ -181,13 +191,21 @@ def test_end_to_end_analysis_run(mock_clients):
                 "iucn_verified": True,
                 "iucn_source": "iucn_api_v4",
             }
-        else:
+        elif scientific_name == "Tapirus terrestris":
             return {
                 "scientific_name": "Tapirus terrestris",
                 "iucn_category": "VU",
                 "iucn_assessment_date": "2019-01-01",
                 "iucn_verified": True,
-                "iucn_source": "iucn_api_v4",
+                "iucn_source": "database_cache",
+            }
+        else:
+            return {
+                "scientific_name": scientific_name,
+                "iucn_category": None,
+                "iucn_assessment_date": None,
+                "iucn_verified": False,
+                "iucn_source": "unavailable",
             }
 
     iucn.get_species_assessment.side_effect = mock_get_assessment
@@ -195,11 +213,14 @@ def test_end_to_end_analysis_run(mock_clients):
     results = analyzer.run_analysis(grid_df=grid_df, grid_size_degrees=0.25)
 
     assert results["priority_cells_considered"] == 1
-    assert results["gbif_occurrence_records_received"] == 2
-    assert results["unique_animal_species_found"] == 2
+    assert results["gbif_occurrence_records_received"] == 3
+    assert results["unique_animal_species_found"] == 3
     assert results["species_with_verified_iucn_status"] == 2
+    assert results["iucn_live_assessments_count"] == 1
+    assert results["iucn_cached_assessments_count"] == 1
+    assert results["iucn_unverified_assessments_count"] == 1
     assert results["threatened_species_found"] == 2
-    assert len(results["species_grid_summaries"]) == 2
+    assert len(results["species_grid_summaries"]) == 3
     assert len(results["cell_conservation_summaries"]) == 1
 
     # Check that privacy is maintained: no coordinates
@@ -208,3 +229,40 @@ def test_end_to_end_analysis_run(mock_clients):
         assert "longitude" not in s
         assert "decimalLatitude" not in s
         assert "decimalLongitude" not in s
+
+
+def test_iucn_timeout_does_not_stop_conservation_analysis():
+    gbif = MagicMock(spec=GBIFClient)
+    gbif.fetch_occurrences_for_cells.return_value = pd.DataFrame([
+        {
+            "grid_id": "cell_high",
+            "taxon_key": 101,
+            "scientific_name": "Harpia harpyja",
+            "common_name": "Harpy Eagle",
+            "kingdom": "Animalia",
+            "class": "Aves",
+            "family": "Accipitridae",
+            "observation_year": 2020,
+        }
+    ])
+    analyzer = ConservationAnalyzer(gbif, IUCNClient(api_token="test_token", max_retries=1))
+    grid_df = pd.DataFrame([
+        {
+            "grid_id": "cell_high",
+            "priority_label": "High Priority",
+            "priority_score": 85.0,
+            "grid_lat": -8.0,
+            "grid_lon": -61.0,
+            "center_lat": -7.875,
+            "center_lon": -60.875,
+            "detection_count": 50,
+        }
+    ])
+
+    with patch("urllib.request.urlopen", side_effect=TimeoutError):
+        results = analyzer.run_analysis(grid_df=grid_df)
+
+    assert results["unique_animal_species_found"] == 1
+    assert results["species_with_verified_iucn_status"] == 0
+    assert results["iucn_unverified_assessments_count"] == 1
+    assert results["threatened_species_found"] == 0

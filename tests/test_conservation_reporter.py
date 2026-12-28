@@ -25,6 +25,9 @@ def sample_analysis_data():
         "gbif_occurrence_records_received": 150,
         "unique_animal_species_found": 25,
         "species_with_verified_iucn_status": 18,
+        "iucn_live_assessments_count": 10,
+        "iucn_cached_assessments_count": 8,
+        "iucn_unverified_assessments_count": 7,
         "threatened_species_found": 3,
         "threatened_by_category": {"CR": 1, "EN": 1, "VU": 1},
         "high_conservation_priority_count": 1,
@@ -108,6 +111,9 @@ def test_generate_conservation_report(tmp_path: Path, sample_analysis_data):
         data = json.load(f)
     assert data["metadata"]["run_id"] == "test_run_001"
     assert data["summary_metrics"]["threatened_species_found"] == 3
+    assert data["summary_metrics"]["iucn_live_assessments_count"] == 10
+    assert data["summary_metrics"]["iucn_cached_assessments_count"] == 8
+    assert data["summary_metrics"]["iucn_unverified_assessments_count"] == 7
     assert data["limitations_statement"] == MANDATORY_LIMITATIONS_STATEMENT
 
     # Verify Markdown contains mandatory text and sections
@@ -115,6 +121,9 @@ def test_generate_conservation_report(tmp_path: Path, sample_analysis_data):
     assert MANDATORY_LIMITATIONS_STATEMENT in md_content
     assert "White-bellied Spider Monkey" in md_content
     assert "Ateles belzebuth" in md_content
+    assert "IUCN Assessments Retrieved Live | **10**" in md_content
+    assert "IUCN Assessments Served from Cache | **8**" in md_content
+    assert "IUCN Assessments Not Verified | **7**" in md_content
     assert "grid_-8.00_-61.25" in md_content
     assert "No Exact Coordinates Saved" in md_content
 

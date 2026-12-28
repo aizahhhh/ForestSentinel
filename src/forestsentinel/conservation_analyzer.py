@@ -196,6 +196,7 @@ class ConservationAnalyzer:
             s_copy["iucn_category"] = ass.get("iucn_category")
             s_copy["iucn_assessment_date"] = ass.get("iucn_assessment_date")
             s_copy["iucn_verified"] = ass.get("iucn_verified", False)
+            s_copy["iucn_source"] = ass.get("iucn_source", "unavailable")
             enriched.append(s_copy)
 
         verified_cnt = sum(1 for e in enriched if e.get("iucn_verified"))
@@ -290,6 +291,10 @@ class ConservationAnalyzer:
         unique_species_count = len({s["scientific_name"] for s in scored_summaries})
         unique_threatened_count = len({s["scientific_name"] for s in threatened_summaries})
         verified_iucn_count = len({s["scientific_name"] for s in scored_summaries if s.get("iucn_verified")})
+        iucn_source_by_species = {
+            s["scientific_name"]: s.get("iucn_source", "unavailable")
+            for s in scored_summaries
+        }
 
         high_cons_count = sum(1 for s in scored_summaries if s.get("conservation_exposure_label") == ConservationScorer.LABEL_HIGH)
         med_cons_count = sum(1 for s in scored_summaries if s.get("conservation_exposure_label") == ConservationScorer.LABEL_MEDIUM)
@@ -309,6 +314,15 @@ class ConservationAnalyzer:
             "gbif_occurrence_records_received": gbif_records_count,
             "unique_animal_species_found": unique_species_count,
             "species_with_verified_iucn_status": verified_iucn_count,
+            "iucn_live_assessments_count": sum(
+                source == "iucn_api_v4" for source in iucn_source_by_species.values()
+            ),
+            "iucn_cached_assessments_count": sum(
+                source == "database_cache" for source in iucn_source_by_species.values()
+            ),
+            "iucn_unverified_assessments_count": sum(
+                source == "unavailable" for source in iucn_source_by_species.values()
+            ),
             "threatened_species_found": unique_threatened_count,
             "threatened_by_category": threatened_by_cat,
             "high_conservation_priority_count": high_cons_count,
@@ -334,6 +348,9 @@ class ConservationAnalyzer:
             "gbif_occurrence_records_received": 0,
             "unique_animal_species_found": 0,
             "species_with_verified_iucn_status": 0,
+            "iucn_live_assessments_count": 0,
+            "iucn_cached_assessments_count": 0,
+            "iucn_unverified_assessments_count": 0,
             "threatened_species_found": 0,
             "threatened_by_category": {"CR": 0, "EN": 0, "VU": 0},
             "high_conservation_priority_count": 0,

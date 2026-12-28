@@ -168,7 +168,7 @@ class IUCNClient:
         url = f"{self.base_url}/api/v4/taxa/scientific_name?{query}"
 
         headers = {
-            "Authorization": f"Bearer {self.api_token}",
+            "Authorization": self.api_token,
             "User-Agent": self.USER_AGENT,
             "Accept": "application/json",
         }
@@ -211,7 +211,12 @@ class IUCNClient:
                 else:
                     logger.warning("IUCN HTTP error %d on attempt %d: %s", http_err.code, attempt, http_err)
             except Exception as exc:
-                logger.warning("IUCN request exception for '%s': %s", scientific_name, exc)
+                logger.warning(
+                    "IUCN request failed for '%s' on attempt %d (%s).",
+                    scientific_name,
+                    attempt,
+                    type(exc).__name__,
+                )
                 if attempt < self.max_retries:
                     time.sleep(1.0)
 

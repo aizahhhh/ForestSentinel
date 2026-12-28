@@ -150,6 +150,7 @@ class Settings(BaseSettings):
         env_file=".env",
         env_file_encoding="utf-8",
         case_sensitive=False,
+        env_ignore_empty=True,
         extra="ignore",
     )
 
@@ -285,21 +286,9 @@ class Config:
 
     def redacted_repr(self) -> str:
         """Return a string representation with secrets masked for safe logging."""
-        supabase_masked = (
-            self.supabase_service_role_key[:10] + "..."
-            if len(self.supabase_service_role_key) > 14
-            else "***"
-        )
-        key_masked = (
-            self.nasa_firms_map_key[:4] + "..." + self.nasa_firms_map_key[-4:]
-            if len(self.nasa_firms_map_key) > 8
-            else "***"
-        )
-        iucn_masked = (
-            (self.iucn_api_token[:4] + "..." + self.iucn_api_token[-4:])
-            if self.iucn_api_token and len(self.iucn_api_token) > 8
-            else ("***" if self.iucn_api_token else "Not Configured")
-        )
+        supabase_masked = "***"
+        key_masked = "***"
+        iucn_masked = "***" if self.iucn_api_token else "Not Configured"
         return (
             f"Config(\n"
             f"  firms_source={self.firms_source},\n"

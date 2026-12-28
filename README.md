@@ -67,7 +67,7 @@ From the latest saved run in `reports/` (Amazon pilot area `-62, -10, -58, -6`, 
 | **Median / Max Fire Power (FRP)** | **7.41 MW / 59.5 MW** | 18 high-intensity outliers detected using Tukey's IQR rule |
 | **GBIF wildlife records checked** | **540** | Across the 6 High/Medium fire squares |
 | **Unique animal species found** | **315** | Deduplicated by species ID; `0` exact coordinates stored |
-| **Automated tests** | **113 passing** | Verified offline with `pytest` |
+| **Automated tests** | **123 passing** | Verified offline with `pytest` |
 
 ---
 
@@ -150,9 +150,9 @@ Copy `.env.example` to `.env`:
 Open `.env` and fill in your keys (loaded and validated via **Pydantic Settings** — `BaseSettings` + `SettingsConfigDict` — with OS environment variables taking precedence over `.env`):
 - `NASA_FIRMS_MAP_KEY` — Free key from [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/api/map_key)
 - `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` — From your Supabase project settings (run [`supabase/schema.sql`](supabase/schema.sql) once in Supabase SQL Editor to create the tables)
-- `IUCN_API_TOKEN` — Optional (leave blank if you don't have one)
+- `IUCN_API_TOKEN` — Optional; request a key from the [IUCN Red List API](https://api.iucnredlist.org) and replace the placeholder in your local `.env`
 
-*(Your `.env` file is listed in `.gitignore`, so your secret keys will never be uploaded to GitHub. In Vercel Production, `.env` is not required — configure `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in Vercel Project Settings → Environment Variables.)*
+*The conservation runner reads `.env` from the project directory, even when launched from another working directory. It reports counts for live, cached, and unverified IUCN assessments without printing the token. `.env` is listed in `.gitignore`; never commit real tokens. In Vercel Production, `.env` is not required — configure `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in Vercel Project Settings → Environment Variables.*
 
 ### Step 4: Run the Pipelines & Open the Web Dashboard
 Run each stage in order (or just launch the dashboard to view existing reports & run stages from the UI):
@@ -175,7 +175,7 @@ From the **Reports** section on the dashboard, you can:
 ```bash
 python -m pytest -v
 ```
-All **113 tests** run completely offline (no internet or API keys needed).
+All **123 tests** run completely offline (no internet or API keys needed).
 
 ---
 

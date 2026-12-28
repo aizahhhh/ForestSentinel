@@ -73,6 +73,7 @@ def test_config_redacted_repr():
         day_range=10,
         supabase_url="https://testproject.supabase.co",
         supabase_service_role_key="sb_secret_test_key_1234567890",
+        iucn_api_token="iucn_secret_test_token",
         log_level="INFO",
         base_dir=Path("."),
         raw_data_dir=Path("./data/raw"),
@@ -82,7 +83,9 @@ def test_config_redacted_repr():
     )
     repr_str = cfg.redacted_repr()
     assert "abcdef1234567890" not in repr_str
-    assert "abcd...7890" in repr_str
+    assert "abcd...7890" not in repr_str
+    assert "nasa_firms_map_key=***" in repr_str
+    assert "iucn_secret_test_token" not in repr_str
 
 
 _ENV_KEYS = (
@@ -120,7 +123,8 @@ def test_load_config_reads_dotenv_and_creates_processed_dir(tmp_path: Path, monk
         "AMAZON_BBOX=-62,-10,-58,-6\n"
         "DAY_RANGE=7\n"
         "SUPABASE_URL=https://dummyproj.supabase.co\n"
-        "SUPABASE_SERVICE_ROLE_KEY=sb_secret_dummy_key_987654\n",
+        "SUPABASE_SERVICE_ROLE_KEY=sb_secret_dummy_key_987654\n"
+        "IUCN_API_TOKEN=dotenv_iucn_token_for_test\n",
         encoding="utf-8",
     )
 
@@ -130,6 +134,7 @@ def test_load_config_reads_dotenv_and_creates_processed_dir(tmp_path: Path, monk
     assert cfg.firms_source == "VIIRS_SNPP_NRT"
     assert cfg.day_range == 7
     assert cfg.supabase_url == "https://dummyproj.supabase.co"
+    assert cfg.iucn_api_token == "dotenv_iucn_token_for_test"
     assert cfg.processed_data_dir == (tmp_path / "data" / "processed").resolve()
     assert cfg.processed_data_dir.is_dir()
     assert cfg.raw_data_dir.is_dir()
@@ -154,6 +159,23 @@ def test_env_variables_override_dotenv_values(tmp_path: Path, monkeypatch: pytes
     assert cfg.nasa_firms_map_key == "from_os_env_key_9999"
     assert cfg.day_range == 12
     assert cfg.supabase_url == "https://fromdotenv.supabase.co"
+
+
+def test_empty_environment_token_does_not_override_dotenv(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    _clear_env(monkeypatch)
+    env_file = tmp_path / ".env"
+    env_file.write_text(
+        "NASA_FIRMS_MAP_KEY=dummy_firms_key_abc123\n"
+        "SUPABASE_URL=https://dummyproj.supabase.co\n"
+        "SUPABASE_SERVICE_ROLE_KEY=sb_secret_dummy_key_987654\n"
+        "IUCN_API_TOKEN=dotenv_iucn_token_for_test\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("IUCN_API_TOKEN", "")
+
+    cfg = load_config(env_path=env_file, base_dir=tmp_path)
+
+    assert cfg.iucn_api_token == "dotenv_iucn_token_for_test"
 
 
 def test_missing_required_settings_raises_validation_error(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):

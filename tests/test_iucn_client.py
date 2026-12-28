@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import urllib.error
 from unittest.mock import MagicMock, patch
 import pytest
 
@@ -114,6 +115,58 @@ def test_fetch_uses_genus_and_species_params_and_normalizes_base_url():
 
     req = mock_open.call_args.args[0]
     assert req.full_url == "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Panthera&species_name=onca"
+    assert req.get_header("Authorization") == "test_token"
+    assert req.get_header("Accept") == "application/json"
+    assert req.get_header("User-agent") == IUCNClient.USER_AGENT
     assert result["iucn_verified"] is True
     assert result["iucn_category"] == "NT"
     assert result["iucn_assessment_date"] == "2017"
+
+
+def test_cached_assessment_is_used_before_live_request():
+    repository = MagicMock()
+    repository.get_cached_assessment.return_value = {
+        "scientific_name": "Panthera onca",
+        "iucn_category": "NT",
+        "iucn_assessment_date": "2017",
+        "iucn_verified": True,
+        "iucn_source": "database_cache",
+    }
+    client = IUCNClient(api_token="test_token", repository=repository)
+
+    with patch.object(client, "_fetch_from_api") as mock_fetch:
+        result = client.get_species_assessment("Panthera onca")
+
+    mock_fetch.assert_not_called()
+    assert result["iucn_source"] == "database_cache"
+    assert result["iucn_verified"] is True
+
+
+def test_api_timeout_returns_unverified_assessment_without_raising():
+    client = IUCNClient(api_token="test_token", max_retries=1)
+
+    with patch("urllib.request.urlopen", side_effect=TimeoutError):
+        result = client.get_species_assessment("Panthera onca")
+
+    assert result["iucn_verified"] is False
+    assert result["iucn_category"] is None
+    assert result["iucn_source"] == "unavailable"
+
+
+@pytest.mark.parametrize("status_code", [401, 403, 404, 500])
+def test_http_errors_return_unverified_assessment_without_raising(status_code):
+    client = IUCNClient(api_token="test_token", max_retries=1)
+    http_error = urllib.error.HTTPError(
+        "https://api.iucnredlist.org/api/v4/taxa/scientific_name",
+        status_code,
+        "test response",
+        hdrs=None,
+        fp=None,
+    )
+
+    with patch("urllib.request.urlopen", side_effect=http_error):
+        result = client.get_species_assessment("Panthera onca")
+
+    assert result["iucn_verified"] is False
+    assert result["iucn_category"] is None
+    assert result["iucn_source"] == "unavailable"
