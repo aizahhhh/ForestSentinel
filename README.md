@@ -11,7 +11,7 @@
 ![Validation](https://img.shields.io/badge/Validation-Pydantic%20v2-E92063?logo=pydantic)
 ![Biodiversity](https://img.shields.io/badge/Wildlife%20Data-GBIF%20API-green)
 ![Dashboard](https://img.shields.io/badge/Web%20App-Flask%20%2B%20Vercel-blueviolet?logo=flask)
-![Tests](https://img.shields.io/badge/Tests-99%20Passing-brightgreen?logo=pytest)
+![Tests](https://img.shields.io/badge/Tests-113%20Passing-brightgreen?logo=pytest)
 
 ---
 
@@ -67,7 +67,7 @@ From the latest saved run in `reports/` (Amazon pilot area `-62, -10, -58, -6`, 
 | **Median / Max Fire Power (FRP)** | **7.41 MW / 59.5 MW** | 18 high-intensity outliers detected using Tukey's IQR rule |
 | **GBIF wildlife records checked** | **540** | Across the 6 High/Medium fire squares |
 | **Unique animal species found** | **315** | Deduplicated by species ID; `0` exact coordinates stored |
-| **Automated tests** | **99 passing** | Verified offline with `pytest` |
+| **Automated tests** | **113 passing** | Verified offline with `pytest` |
 
 ---
 
@@ -175,7 +175,7 @@ From the **Reports** section on the dashboard, you can:
 ```bash
 python -m pytest -v
 ```
-All **99 tests** run completely offline (no internet or API keys needed).
+All **113 tests** run completely offline (no internet or API keys needed).
 
 ---
 
@@ -214,7 +214,7 @@ ForestSentinel/
 │   ├── conservation_*.py         #   Part 3 analysis, scoring, charts & privacy rules
 │   ├── pdf_report.py             #   Builds downloadable PDF reports (ReportLab)
 │   └── csv_export.py             #   Builds production /reports/*.csv downloads & local cleaned CSV export/verification
-└── tests/                        # 99 offline automated tests (pytest)
+└── tests/                        # 113 offline automated tests (pytest)
 ```
 
 ---

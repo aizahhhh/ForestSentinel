@@ -62,7 +62,7 @@ def render_architecture_diagram():
 
         # Row 2: Part 3 & Outputs
         (1040, 280, 260, 130, "5. Conservation Analysis", "GBIF Animal Occurrence Ingestion\nSpecies-Level Deduplication\nVerified IUCN Red List Enrichment", "GBIF + IUCN Red List v4", "#4CC9F0"),
-        (560, 280, 420, 130, "6. Conservation Scoring & Caching", "Explainable Conservation Score (0-100)\nFirestore Collection: species_grid_summaries\nFirestore Collection: conservation_assessments", "ConservationScorer + Firestore", "#5C7F63"),
+        (560, 280, 420, 130, "6. Conservation Scoring & Caching", "Explainable Conservation Score (0-100)\nSupabase Table: species_grid_summaries\nSupabase Table: conservation_assessments", "ConservationScorer + Supabase", "#5C7F63"),
         (80, 280, 420, 130, "7. Privacy-Safe Intelligence", "Aggregated 0.25° Interactive Folium Maps\nStatic Matplotlib / Seaborn PNG Charts\nStructured JSON & Markdown Audit Reports", "Folium + Matplotlib + JSON/MD", "#8D99AE"),
     ]
 
@@ -130,7 +130,7 @@ def render_architecture_diagram():
         fontsize=10.5, fontweight="bold", color="#2A9D8F", va="top"
     )
     banner_text = (
-        "• Strict Wildlife Privacy: Zero raw occurrence coordinates (lat/lon) are ever saved in Firestore, exported, reported, or plotted.\n"
+        "• Strict Wildlife Privacy: Zero raw occurrence coordinates (lat/lon) are ever saved in Supabase, exported, reported, or plotted.\n"
         "• Geographic Aggregation: All wildlife observations are strictly aggregated to 0.25° geographic grid cells (~27.7 km at equator).\n"
         "• Scientific Accuracy: Conservation Exposure is an analytical overlap indicator, not confirmed animal harm or predictive wildfire spread.\n"
         "• Verified Integrity: IUCN statuses are strictly verified through official API; unverified statuses are marked as unavailable without guessing."
