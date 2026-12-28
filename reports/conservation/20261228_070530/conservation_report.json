@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "title": "ForestSentinel Conservation Exposure Analysis Report",
+    "scope": "Part 3: Conservation Exposure Analysis",
+    "run_id": "conservation_run_20261228_070532_202b0b",
+    "generated_at": "2026-12-28T07:05:36.956167+00:00",
+    "database_project": "advspndbkxswkloufnbu",
+    "iucn_api_configured": true
+  },
+  "data_sources": [
+    "NASA FIRMS thermal-anomaly active-fire detections (via Supabase)",
+    "GBIF Occurrence Search API (https://api.gbif.org/v1/occurrence/search)",
+    "IUCN Red List API v4 (https://api.iucnredlist.org), where status was verified"
+  ],
+  "summary_metrics": {
+    "priority_cells_considered": 1,
+    "gbif_requests_made": 1,
+    "gbif_occurrence_records_received": 38,
+    "unique_animal_species_found": 35,
+    "species_with_verified_iucn_status": 28,
+    "threatened_species_found": 0,
+    "threatened_by_category": {
+      "CR": 0,
+      "EN": 0,
+      "VU": 0
+    },
+    "high_conservation_priority_count": 0,
+    "medium_conservation_priority_count": 0,
+    "lower_conservation_priority_count": 0,
+    "pending_iucn_verification_count": 7,
+    "verified_not_threatened_count": 28
+  },
+  "cell_conservation_summaries": [
+    {
+      "grid_id": "grid_-9.50_-60.50",
+      "fire_priority_score": 84.94,
+      "fire_priority_label": "High Priority",
+      "total_species_recorded": 35,
+      "threatened_species_count": 0,
+      "highest_iucn_category": null,
+      "max_conservation_exposure_score": null,
+      "avg_conservation_exposure_score": null,
+      "conservation_priority_label": "Pending IUCN Verification",
+      "grid_lat": -9.5,
+      "grid_lon": -60.5,
+      "center_lat": -9.375,
+      "center_lon": -60.375,
+      "detection_count": 5
+    }
+  ],
+  "threatened_species_summaries": [],
+  "artifacts": {
+    "threatened_species_by_category": "/home/runner/work/ForestSentinel/ForestSentinel/reports/conservation/20261228_070530/threatened_species_by_category.png",
+    "species_exposure_by_priority_zone": "/home/runner/work/ForestSentinel/ForestSentinel/reports/conservation/20261228_070530/species_exposure_by_priority_zone.png",
+    "top_conservation_priority_cells": "/home/runner/work/ForestSentinel/ForestSentinel/reports/conservation/20261228_070530/top_conservation_priority_cells.png",
+    "biodiversity_data_quality": "/home/runner/work/ForestSentinel/ForestSentinel/reports/conservation/20261228_070530/biodiversity_data_quality.png",
+    "conservation_exposure_map": "/home/runner/work/ForestSentinel/ForestSentinel/reports/conservation/20261228_070530/conservation_exposure_map.html"
+  },
+  "limitations_statement": "GBIF records represent documented biodiversity occurrences and may be incomplete, historic, unevenly sampled, or not representative of current species presence. IUCN categories are shown only when verified through the configured IUCN API. This analysis aggregates wildlife data to grid cells to protect sensitive locations. It identifies potential conservation exposure associated with recorded fire activity, not confirmed wildlife harm, current occupancy, or official conservation guidance."
+}
