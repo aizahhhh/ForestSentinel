@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_28164afabf8d3ec5bb103334825dc2ac {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+        <div style="
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            width: 380px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 1px solid #78877E;
+            border-left: 5px solid #274E3C;
+            border-radius: 4px;
+            padding: 10px 14px;
+            font-family: sans-serif;
+            font-size: 11px;
+            line-height: 1.4;
+            color: #1E2A22;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            z-index: 9999;
+        ">
+            <strong style="color: #274E3C; font-size: 12px;">🛡️ ForestSentinel Conservation Exposure Layer</strong><br/>
+            <span style="font-size: 10.5px; color: #333;">
+                Species information is aggregated to 0.25° grid cells for privacy and reflects recorded biodiversity occurrences, not confirmed current presence. Conservation exposure is an analytical indicator, not proof of harm.
+            </span>
+        </div>
+        
+    
+            <div class="folium-map" id="map_28164afabf8d3ec5bb103334825dc2ac" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_28164afabf8d3ec5bb103334825dc2ac = L.map(
+                "map_28164afabf8d3ec5bb103334825dc2ac",
+                {
+                    center: [-8.586538461538462, -59.93269230769231],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 7,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_28164afabf8d3ec5bb103334825dc2ac);
+
+            
+
+        
+    
+            var tile_layer_6895203d07cd8fc04c839c03a3253533 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_6895203d07cd8fc04c839c03a3253533.addTo(map_28164afabf8d3ec5bb103334825dc2ac);
+        
+    
+            var feature_group_0a87459db66a94235050550798f530eb = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var rectangle_c7ae721ca0fab2473919e17534dfbb08 = L.rectangle(
+                [[-9.5, -60.5], [-9.25, -60.25]],
+                {"bubblingMouseEvents": true, "color": "#B8473F", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B8473F", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_0a87459db66a94235050550798f530eb);
+        
+    
+        var popup_8b63a9e609eed81d8fe4bf24647993d8 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_65f604c6a7faa33c681e35874e3efc42 = $(`<div id="html_65f604c6a7faa33c681e35874e3efc42" style="width: 100.0%; height: 100.0%;">             <div style="font-family: sans-serif; font-size: 12px; width: 220px;">                 <h4 style="margin: 0 0 6px 0; color: #1E2A22;">grid_-9.50_-60.50</h4>                 <p style="margin: 2px 0;"><b>Fire Priority:</b> High Priority</p>                 <p style="margin: 2px 0;"><b>Fire Score:</b> 84.9 / 100</p>                 <p style="margin: 2px 0;"><b>Active Detections:</b> 5</p>             </div>             </div>`)[0];
+                popup_8b63a9e609eed81d8fe4bf24647993d8.setContent(html_65f604c6a7faa33c681e35874e3efc42);
+            
+        
+
+        rectangle_c7ae721ca0fab2473919e17534dfbb08.bindPopup(popup_8b63a9e609eed81d8fe4bf24647993d8)
+        ;
+
+        
+    
+    
+            var rectangle_433c7d39859aac6020e45a38c5ccf14c = L.rectangle(
+                [[-9.25, -59.5], [-9.0, -59.25]],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_0a87459db66a94235050550798f530eb);
+        
+    
+        var popup_3f91a07e63c68b06299e63f529308c5c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_87f87f645b363e7b0f5f928f6a8c3606 = $(`<div id="html_87f87f645b363e7b0f5f928f6a8c3606" style="width: 100.0%; height: 100.0%;">             <div style="font-family: sans-serif; font-size: 12px; width: 220px;">                 <h4 style="margin: 0 0 6px 0; color: #1E2A22;">grid_-9.25_-59.50</h4>                 <p style="margin: 2px 0;"><b>Fire Priority:</b> Low Priority</p>                 <p style="margin: 2px 0;"><b>Fire Score:</b> 33.5 / 100</p>                 <p style="margin: 2px 0;"><b>Active Detections:</b> 2</p>             </div>             </div>`)[0];
+                popup_3f91a07e63c68b06299e63f529308c5c.setContent(html_87f87f645b363e7b0f5f928f6a8c3606);
+            
+        
+
+        rectangle_433c7d39859aac6020e45a38c5ccf14c.bindPopup(popup_3f91a07e63c68b06299e63f529308c5c)
+        ;
+
+        
+    
+    
+            var rectangle_bf74e4efbc41c25c35ab821ab09dd9af = L.rectangle(
+                [[-8.0, -61.75], [-7.75, -61.5]],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_0a87459db66a94235050550798f530eb);
+        
+    
+        var popup_e2c3c099831ce82e72c12e19d8cdded2 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c5ad727b91404c31c88da59ee1608126 = $(`<div id="html_c5ad727b91404c31c88da59ee1608126" style="width: 100.0%; height: 100.0%;">             <div style="font-family: sans-serif; font-size: 12px; width: 220px;">                 <h4 style="margin: 0 0 6px 0; color: #1E2A22;">grid_-8.00_-61.75</h4>                 <p style="margin: 2px 0;"><b>Fire Priority:</b> Low Priority</p>                 <p style="margin: 2px 0;"><b>Fire Score:</b> 29.8 / 100</p>                 <p style="margin: 2px 0;"><b>Active Detections:</b> 2</p>             </div>             </div>`)[0];
+                popup_e2c3c099831ce82e72c12e19d8cdded2.setContent(html_c5ad727b91404c31c88da59ee1608126);
+            
+        
+
+        rectangle_bf74e4efbc41c25c35ab821ab09dd9af.bindPopup(popup_e2c3c099831ce82e72c12e19d8cdded2)
+        ;
+
+        
+    
+    
+            var rectangle_045c44c7a33720588616223783e97670 = L.rectangle(
+                [[-7.75, -61.5], [-7.5, -61.25]],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_0a87459db66a94235050550798f530eb);
+        
+    
+        var popup_1caa31dcbd393374cfbed0255f56b33c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_aee018a41318b5deb5fffdef54e53a2b = $(`<div id="html_aee018a41318b5deb5fffdef54e53a2b" style="width: 100.0%; height: 100.0%;">             <div style="font-family: sans-serif; font-size: 12px; width: 220px;">                 <h4 style="margin: 0 0 6px 0; color: #1E2A22;">grid_-7.75_-61.50</h4>                 <p style="margin: 2px 0;"><b>Fire Priority:</b> Low Priority</p>                 <p style="margin: 2px 0;"><b>Fire Score:</b> 27.5 / 100</p>                 <p style="margin: 2px 0;"><b>Active Detections:</b> 2</p>             </div>             </div>`)[0];
+                popup_1caa31dcbd393374cfbed0255f56b33c.setContent(html_aee018a41318b5deb5fffdef54e53a2b);
+            
+        
+
+        rectangle_045c44c7a33720588616223783e97670.bindPopup(popup_1caa31dcbd393374cfbed0255f56b33c)
+        ;
+
+        
+    
+    
+            var rectangle_efe66ee41424043d7d644cf15ef578f3 = L.rectangle(
+                [[-7.75, -61.75], [-7.5, -61.5]],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_0a87459db66a94235050550798f530eb);
+        
+    
+        var popup_6c4b9a3deb6ceaec77005ddd2f4ec60c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_bd19a41a1aba54358a4664fe4f379f33 = $(`<div id="html_bd19a41a1aba54358a4664fe4f379f33" style="width: 100.0%; height: 100.0%;">             <div style="font-family: sans-serif; font-size: 12px; width: 220px;">                 <h4 style="margin: 0 0 6px 0; color: #1E2A22;">grid_-7.75_-61.75</h4>                 <p style="margin: 2px 0;"><b>Fire Priority:</b> Low Priority</p>                 <p style="margin: 2px 0;"><b>Fire Score:</b> 25.2 / 100</p>                 <p style="margin: 2px 0;"><b>Active Detections:</b> 2</p>             </div>             </div>`)[0];
+                popup_6c4b9a3deb6ceaec77005ddd2f4ec60c.setContent(html_bd19a41a1aba54358a4664fe4f379f33);
+            
+        
+
+        rectangle_efe66ee41424043d7d644cf15ef578f3.bindPopup(popup_6c4b9a3deb6ceaec77005ddd2f4ec60c)
+        ;
+
+        
+    
+    
+            var rectangle_49f2f555aff18ec39d1d3f5201200b1b = L.rectangle(
+                [[-9.5, -59.75], [-9.25, -59.5]],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_0a87459db66a94235050550798f530eb);
+        
+    
+        var popup_aad4f86568a9a298990c0b5a2923f582 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_049c0bb5824c6e16c1470b093e57d164 = $(`<div id="html_049c0bb5824c6e16c1470b093e57d164" style="width: 100.0%; height: 100.0%;">             <div style="font-family: sans-serif; font-size: 12px; width: 220px;">                 <h4 style="margin: 0 0 6px 0; color: #1E2A22;">grid_-9.50_-59.75</h4>                 <p style="margin: 2px 0;"><b>Fire Priority:</b> Low Priority</p>                 <p style="margin: 2px 0;"><b>Fire Score:</b> 22.0 / 100</p>                 <p style="margin: 2px 0;"><b>Active Detections:</b> 1</p>             </div>             </div>`)[0];
+                popup_aad4f86568a9a298990c0b5a2923f582.setContent(html_049c0bb5824c6e16c1470b093e57d164);
+            
+        
+
+        rectangle_49f2f555aff18ec39d1d3f5201200b1b.bindPopup(popup_aad4f86568a9a298990c0b5a2923f582)
+        ;
+
+        
+    
+    
+            var rectangle_283d8a8d41386cce8e154fd368fbd839 = L.rectangle(
+                [[-9.75, -60.0], [-9.5, -59.75]],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_0a87459db66a94235050550798f530eb);
+        
+    
+        var popup_de4da197768e6f3d1f0aba39e5189ec2 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_79dc5d1897831dda43e78e88cc5dd959 = $(`<div id="html_79dc5d1897831dda43e78e88cc5dd959" style="width: 100.0%; height: 100.0%;">             <div style="font-family: sans-serif; font-size: 12px; width: 220px;">                 <h4 style="margin: 0 0 6px 0; color: #1E2A22;">grid_-9.75_-60.00</h4>                 <p style="margin: 2px 0;"><b>Fire Priority:</b> Low Priority</p>                 <p style="margin: 2px 0;"><b>Fire Score:</b> 21.9 / 100</p>                 <p style="margin: 2px 0;"><b>Active Detections:</b> 2</p>             </div>             </div>`)[0];
+                popup_de4da197768e6f3d1f0aba39e5189ec2.setContent(html_79dc5d1897831dda43e78e88cc5dd959);
+            
+        
+
+        rectangle_283d8a8d41386cce8e154fd368fbd839.bindPopup(popup_de4da197768e6f3d1f0aba39e5189ec2)
+        ;
+
+        
+    
+    
+            var rectangle_f1b85b2c22de1cd0fe8ad7e3757b4b82 = L.rectangle(
+                [[-9.5, -59.25], [-9.25, -59.0]],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_0a87459db66a94235050550798f530eb);
+        
+    
+        var popup_ba00ed0431bc7708f0907dc92932202b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f1bd1f13187b885be2f9f8de3b271a7d = $(`<div id="html_f1bd1f13187b885be2f9f8de3b271a7d" style="width: 100.0%; height: 100.0%;">             <div style="font-family: sans-serif; font-size: 12px; width: 220px;">                 <h4 style="margin: 0 0 6px 0; color: #1E2A22;">grid_-9.50_-59.25</h4>                 <p style="margin: 2px 0;"><b>Fire Priority:</b> Low Priority</p>                 <p style="margin: 2px 0;"><b>Fire Score:</b> 21.2 / 100</p>                 <p style="margin: 2px 0;"><b>Active Detections:</b> 2</p>             </div>             </div>`)[0];
+                popup_ba00ed0431bc7708f0907dc92932202b.setContent(html_f1bd1f13187b885be2f9f8de3b271a7d);
+            
+        
+
+        rectangle_f1b85b2c22de1cd0fe8ad7e3757b4b82.bindPopup(popup_ba00ed0431bc7708f0907dc92932202b)
+        ;
+
+        
+    
+    
+            var rectangle_52c0d31d6216f955070d283a8db5130a = L.rectangle(
+                [[-10.0, -58.5], [-9.75, -58.25]],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_0a87459db66a94235050550798f530eb);
+        
+    
+        var popup_91bb51393771ba1f28f8bf5ebbea135e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_38b3c6f76c878356b97b000e4bcecaee = $(`<div id="html_38b3c6f76c878356b97b000e4bcecaee" style="width: 100.0%; height: 100.0%;">             <div style="font-family: sans-serif; font-size: 12px; width: 220px;">                 <h4 style="margin: 0 0 6px 0; color: #1E2A22;">grid_-10.00_-58.50</h4>                 <p style="margin: 2px 0;"><b>Fire Priority:</b> Low Priority</p>                 <p style="margin: 2px 0;"><b>Fire Score:</b> 17.2 / 100</p>                 <p style="margin: 2px 0;"><b>Active Detections:</b> 1</p>             </div>             </div>`)[0];
+                popup_91bb51393771ba1f28f8bf5ebbea135e.setContent(html_38b3c6f76c878356b97b000e4bcecaee);
+            
+        
+
+        rectangle_52c0d31d6216f955070d283a8db5130a.bindPopup(popup_91bb51393771ba1f28f8bf5ebbea135e)
+        ;
+
+        
+    
+    
+            var rectangle_216bfc99a94ef1ad33bef5636849dd36 = L.rectangle(
+                [[-9.5, -61.5], [-9.25, -61.25]],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_0a87459db66a94235050550798f530eb);
+        
+    
+        var popup_a826a23306bc99fe72478c61c1ac0ccd = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_48191ba8661649a31a601020df7f84c0 = $(`<div id="html_48191ba8661649a31a601020df7f84c0" style="width: 100.0%; height: 100.0%;">             <div style="font-family: sans-serif; font-size: 12px; width: 220px;">                 <h4 style="margin: 0 0 6px 0; color: #1E2A22;">grid_-9.50_-61.50</h4>                 <p style="margin: 2px 0;"><b>Fire Priority:</b> Low Priority</p>                 <p style="margin: 2px 0;"><b>Fire Score:</b> 10.7 / 100</p>                 <p style="margin: 2px 0;"><b>Active Detections:</b> 1</p>             </div>             </div>`)[0];
+                popup_a826a23306bc99fe72478c61c1ac0ccd.setContent(html_48191ba8661649a31a601020df7f84c0);
+            
+        
+
+        rectangle_216bfc99a94ef1ad33bef5636849dd36.bindPopup(popup_a826a23306bc99fe72478c61c1ac0ccd)
+        ;
+
+        
+    
+    
+            var rectangle_db1cb9830d43b283dabd588a8b4a549c = L.rectangle(
+                [[-7.0, -59.5], [-6.75, -59.25]],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_0a87459db66a94235050550798f530eb);
+        
+    
+        var popup_988e6493e942810ab8bf5833ad3384f3 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_79e95876df5d46d87af68579bf309819 = $(`<div id="html_79e95876df5d46d87af68579bf309819" style="width: 100.0%; height: 100.0%;">             <div style="font-family: sans-serif; font-size: 12px; width: 220px;">                 <h4 style="margin: 0 0 6px 0; color: #1E2A22;">grid_-7.00_-59.50</h4>                 <p style="margin: 2px 0;"><b>Fire Priority:</b> Low Priority</p>                 <p style="margin: 2px 0;"><b>Fire Score:</b> 10.3 / 100</p>                 <p style="margin: 2px 0;"><b>Active Detections:</b> 1</p>             </div>             </div>`)[0];
+                popup_988e6493e942810ab8bf5833ad3384f3.setContent(html_79e95876df5d46d87af68579bf309819);
+            
+        
+
+        rectangle_db1cb9830d43b283dabd588a8b4a549c.bindPopup(popup_988e6493e942810ab8bf5833ad3384f3)
+        ;
+
+        
+    
+    
+            var rectangle_8ec03097ab81a6a34e059f2e99d2e10c = L.rectangle(
+                [[-9.25, -59.0], [-9.0, -58.75]],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_0a87459db66a94235050550798f530eb);
+        
+    
+        var popup_928b1bb1ebd52d906b53e58fb4a09f1a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_b66e23259677b3bcc77edfc37ad3ca2d = $(`<div id="html_b66e23259677b3bcc77edfc37ad3ca2d" style="width: 100.0%; height: 100.0%;">             <div style="font-family: sans-serif; font-size: 12px; width: 220px;">                 <h4 style="margin: 0 0 6px 0; color: #1E2A22;">grid_-9.25_-59.00</h4>                 <p style="margin: 2px 0;"><b>Fire Priority:</b> Low Priority</p>                 <p style="margin: 2px 0;"><b>Fire Score:</b> 8.4 / 100</p>                 <p style="margin: 2px 0;"><b>Active Detections:</b> 1</p>             </div>             </div>`)[0];
+                popup_928b1bb1ebd52d906b53e58fb4a09f1a.setContent(html_b66e23259677b3bcc77edfc37ad3ca2d);
+            
+        
+
+        rectangle_8ec03097ab81a6a34e059f2e99d2e10c.bindPopup(popup_928b1bb1ebd52d906b53e58fb4a09f1a)
+        ;
+
+        
+    
+    
+            var rectangle_2a2710c22fc9a5ca175a841f763122aa = L.rectangle(
+                [[-6.5, -58.25], [-6.25, -58.0]],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1}
+            ).addTo(feature_group_0a87459db66a94235050550798f530eb);
+        
+    
+        var popup_1ca4f338e72415e19f6a037b7045c205 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_29317cfea43ca51863fcaf378ad6e7a8 = $(`<div id="html_29317cfea43ca51863fcaf378ad6e7a8" style="width: 100.0%; height: 100.0%;">             <div style="font-family: sans-serif; font-size: 12px; width: 220px;">                 <h4 style="margin: 0 0 6px 0; color: #1E2A22;">grid_-6.50_-58.25</h4>                 <p style="margin: 2px 0;"><b>Fire Priority:</b> Low Priority</p>                 <p style="margin: 2px 0;"><b>Fire Score:</b> 8.4 / 100</p>                 <p style="margin: 2px 0;"><b>Active Detections:</b> 1</p>             </div>             </div>`)[0];
+                popup_1ca4f338e72415e19f6a037b7045c205.setContent(html_29317cfea43ca51863fcaf378ad6e7a8);
+            
+        
+
+        rectangle_2a2710c22fc9a5ca175a841f763122aa.bindPopup(popup_1ca4f338e72415e19f6a037b7045c205)
+        ;
+
+        
+    
+    
+            feature_group_0a87459db66a94235050550798f530eb.addTo(map_28164afabf8d3ec5bb103334825dc2ac);
+        
+    
+            var feature_group_dd3815f269b91bdf4c15cc5ed7c829d9 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var rectangle_428f7e846737a436fad9a9acdf2a98a4 = L.rectangle(
+                [[-9.5, -60.5], [-9.25, -60.25]],
+                {"bubblingMouseEvents": true, "color": "#5C7F63", "dashArray": "5, 5", "dashOffset": null, "fill": true, "fillColor": "#2A9D8F", "fillOpacity": 0.1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_dd3815f269b91bdf4c15cc5ed7c829d9);
+        
+    
+        var popup_7a53f1624048464ba230a1d75d030546 = L.popup({
+  "maxWidth": 290,
+});
+
+        
+            
+                var html_54d0b3aac03136636083aab86c24a1fa = $(`<div id="html_54d0b3aac03136636083aab86c24a1fa" style="width: 100.0%; height: 100.0%;">                 <div style="font-family: sans-serif; font-size: 12px; width: 260px; line-height: 1.4;">                     <h4 style="margin: 0 0 6px 0; color: #274E3C; border-bottom: 1px solid #CCC; padding-bottom: 4px;">                         🌿 grid_-9.50_-60.50 - Conservation Analysis                     </h4>                     <p style="margin: 3px 0;"><b>Fire Activity Priority:</b> High Priority (84.9)</p>                     <p style="margin: 3px 0;"><b>Unique Animal Species Recorded:</b> 35</p>                     <p style="margin: 3px 0;"><b>Verified Threatened Species:</b> <span style="color: #5C7F63; font-weight: bold;">0</span></p>                     <p style="margin: 3px 0;"><b>Highest Verified IUCN Status:</b> Pending IUCN Verification</p>                     <p style="margin: 3px 0;"><b>Conservation Exposure Score:</b> Pending Verification</p>                     <p style="margin: 3px 0;"><b>Exposure Label:</b> Pending IUCN Verification</p>                     <div style="margin-top: 8px; font-size: 10px; color: #78877E; border-top: 1px dashed #DDD; padding-top: 4px;">                         <b>Responsible Use Note:</b> Species data is aggregated to this 0.25° grid cell to protect wildlife. Reflects documented historical occurrences, not confirmed current presence.                     </div>                 </div>                 </div>`)[0];
+                popup_7a53f1624048464ba230a1d75d030546.setContent(html_54d0b3aac03136636083aab86c24a1fa);
+            
+        
+
+        rectangle_428f7e846737a436fad9a9acdf2a98a4.bindPopup(popup_7a53f1624048464ba230a1d75d030546)
+        ;
+
+        
+    
+    
+            rectangle_428f7e846737a436fad9a9acdf2a98a4.bindTooltip(
+                `<div>
+                     grid_-9.50_-60.50: 0 threatened species recorded (Fire Score: 84.9)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_dd3815f269b91bdf4c15cc5ed7c829d9.addTo(map_28164afabf8d3ec5bb103334825dc2ac);
+        
+    
+            var layer_control_164fac9df388b1b27068592599653966_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_6895203d07cd8fc04c839c03a3253533,
+                },
+                overlays :  {
+                    "Fire Activity Priority Zones" : feature_group_0a87459db66a94235050550798f530eb,
+                    "Conservation Exposure Overlay" : feature_group_dd3815f269b91bdf4c15cc5ed7c829d9,
+                },
+            };
+            let layer_control_164fac9df388b1b27068592599653966 = L.control.layers(
+                layer_control_164fac9df388b1b27068592599653966_layers.base_layers,
+                layer_control_164fac9df388b1b27068592599653966_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_28164afabf8d3ec5bb103334825dc2ac);
+
+        
+</script>
+</html>
