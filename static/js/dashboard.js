@@ -942,33 +942,156 @@ document.addEventListener('DOMContentLoaded', () => {
     terminal.textContent = 'ForestSentinel Console Ready. Select an action to execute.';
   });
 
+  let runPassword = null;
+  let pipelineBusy = false;
+  let lastSources = null;
+  const isLocalHost = ['localhost', '127.0.0.1'].includes(location.hostname);
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  async function pollWorkflowRun(stage, dispatchedAt, prevSources) {
+    let runId = null;
+    let lastState = null;
+    let loggedUrl = false;
+    const maxPolls = 180; // up to 15 minutes at 5s intervals
+
+    for (let i = 0; i < maxPolls; i++) {
+      await sleep(5000);
+      const qs = runId
+        ? `run_id=${encodeURIComponent(runId)}`
+        : `since=${encodeURIComponent(dispatchedAt)}`;
+      const resp = await fetch(`/api/run/status?${qs}`, {
+        headers: runPassword ? { 'X-Run-Password': runPassword } : {},
+        cache: 'no-store',
+      });
+      const st = await resp.json();
+      if (resp.status === 401) {
+        runPassword = null;
+        throw new Error(st.error || 'Unauthorized while checking workflow status.');
+      }
+      if (!resp.ok || st.error) {
+        throw new Error(st.error || `Status check failed (HTTP ${resp.status}).`);
+      }
+      if (st.run_id && !runId) runId = st.run_id;
+      if (st.html_url && !loggedUrl) {
+        loggedUrl = true;
+        logTerminal(`GitHub Actions run: ${st.html_url}`);
+      }
+
+      if (st.status !== lastState) {
+        lastState = st.status;
+        if (st.status === 'queued') {
+          setStatus('running', 'queued');
+          logTerminal(`${stage.toUpperCase()} status: queued`);
+        } else if (st.status === 'running') {
+          setStatus('running', 'running');
+          logTerminal(`${stage.toUpperCase()} status: running`);
+        }
+      }
+
+      if (st.status === 'succeeded') {
+        setStatus('running', 'redeploying');
+        logTerminal(`${stage.toUpperCase()} status: succeeded. Checking for updated dashboard reports...`, 'success');
+        const prevKey = JSON.stringify(prevSources || {});
+        let refreshed = false;
+        for (let j = 0; j < 24; j++) {
+          await sleep(5000);
+          try {
+            const dRes = await fetch('/api/dashboard', { cache: 'no-store' });
+            const d = await dRes.json();
+            if (JSON.stringify(d.sources || {}) !== prevKey) {
+              refreshed = true;
+              break;
+            }
+          } catch (_) { /* keep polling */ }
+        }
+        await load();
+        if (stage !== 'etl') switchMap(currentMap, true);
+        setStatus('', 'succeeded');
+        logTerminal(
+          refreshed
+            ? 'Dashboard refreshed with newly deployed reports.'
+            : 'Workflow succeeded; report timestamps have not changed yet (check Vercel redeploy).',
+          refreshed ? 'success' : 'info',
+        );
+        return;
+      }
+
+      if (st.status === 'failed') {
+        setStatus('error', 'failed');
+        const reason = st.conclusion ? ` (${st.conclusion})` : '';
+        logTerminal(`${stage.toUpperCase()} status: failed${reason}${st.html_url ? ' — ' + st.html_url : ''}`, 'error');
+        return;
+      }
+    }
+
+    setStatus('error', 'failed');
+    logTerminal(`Timed out waiting for ${stage.toUpperCase()} workflow run to finish.`, 'error');
+  }
+
   $$('.pipeline-run-btn').forEach((btn) => btn.addEventListener('click', async () => {
+    if (pipelineBusy) {
+      logTerminal('A pipeline run is already in progress.', 'error');
+      return;
+    }
     const stage = btn.dataset.stage;
+    if (!isLocalHost && !runPassword) {
+      const entered = window.prompt('Enter the pipeline run password:');
+      if (!entered) {
+        logTerminal('Pipeline dispatch cancelled (no password entered).');
+        return;
+      }
+      runPassword = entered;
+    }
+
     const all = $$('.pipeline-run-btn');
+    pipelineBusy = true;
     all.forEach((b) => { b.disabled = true; });
     btn.classList.add('is-running');
-    setStatus('running', 'running');
+    setStatus('running', 'queued');
     logTerminal(`Initiating pipeline execution: ${stage.toUpperCase()}...`);
+    const prevSources = lastSources ? { ...lastSources } : null;
+
     try {
-      const response = await fetch(`/api/run/${stage}`, { method: 'POST' });
+      const headers = runPassword ? { 'X-Run-Password': runPassword } : {};
+      const response = await fetch(`/api/run/${stage}`, { method: 'POST', headers });
       const data = await response.json();
-      if (data.error) {
-        logTerminal(data.error, 'error');
+
+      if (response.status === 401) {
+        runPassword = null;
+        logTerminal(data.error || 'Unauthorized.', 'error');
         setStatus('error', 'failed');
+        return;
+      }
+      if (response.status === 409) {
+        setStatus('running', data.status || 'running');
+        logTerminal(`${data.error}${data.html_url ? ' ' + data.html_url : ''}`, 'error');
+        return;
+      }
+      if (!response.ok || data.error) {
+        logTerminal(data.error || `Request failed (HTTP ${response.status}).`, 'error');
+        setStatus('error', 'failed');
+        return;
+      }
+
+      if (response.status === 202 || data.status === 'queued') {
+        setStatus('running', 'queued');
+        logTerminal(`${data.script} queued on GitHub Actions. Waiting for completion...`);
+        await pollWorkflowRun(stage, data.dispatched_at, prevSources);
       } else if (data.success) {
         logTerminal(`${data.script} finished\n${(data.output || '').trim()}`, 'success');
         logTerminal('Refreshing dashboard from the new reports...');
         await load();
         if (data.map_updated) switchMap(currentMap, true);
-        setStatus('', 'idle');
+        setStatus('', 'succeeded');
       } else {
         logTerminal(`${data.script} exited with ${data.returncode}\n${(data.output || '').trim()}`, 'error');
         setStatus('error', 'failed');
       }
     } catch (err) {
-      logTerminal(`Network / Server error: ${err.message}`, 'error');
+      logTerminal(`Pipeline error: ${err.message}`, 'error');
       setStatus('error', 'failed');
     } finally {
+      pipelineBusy = false;
       setTimeout(() => btn.classList.remove('is-running'), 400);
       all.forEach((b) => { b.disabled = false; });
     }
@@ -982,6 +1105,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const res = await fetch('/api/dashboard', { cache: 'no-store' });
       const data = await res.json();
+      lastSources = data.sources || null;
       const { etl, analysis, conservation } = data;
 
       renderHeroMeta(etl);

@@ -9,16 +9,19 @@ PDF report generator, and pipeline runners.
 from __future__ import annotations
 
 import glob
+import hmac
 import json
 import logging
 import os
 import subprocess
 import sys
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
-from flask import Flask, Response, jsonify, render_template, send_file, send_from_directory, request
+import requests
+from flask import Flask, Response, jsonify, render_template, send_file, send_from_directory, request  # pyright: ignore[reportMissingImports]
 
 logger = logging.getLogger("forestsentinel.web")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -318,61 +321,183 @@ def api_metrics():
     return jsonify(payload)
 
 
-@app.route("/api/run/<stage>", methods=["POST"])
-def run_stage(stage: str):
-    """Execute pipeline scripts directly from UI or return serverless production status."""
-    scripts = {
-        "etl": "run_pipeline.py",
-        "analysis": "run_analysis.py",
-        "conservation": "run_conservation_analysis.py",
+PIPELINE_SCRIPTS = {
+    "etl": "run_pipeline.py",
+    "analysis": "run_analysis.py",
+    "conservation": "run_conservation_analysis.py",
+}
+ACTIVE_GH_STATUSES = {"queued", "in_progress", "waiting", "pending", "requested"}
+
+
+def _is_serverless() -> bool:
+    return bool(os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME"))
+
+
+def _gh_config() -> Tuple[str, str, str, str]:
+    repo = os.environ.get("GITHUB_REPO", "aizahhhh/ForestSentinel").strip()
+    workflow = os.environ.get("GITHUB_WORKFLOW_FILE", "pipeline.yml").strip()
+    gh_token = os.environ.get("GH_TOKEN", "").strip()
+    run_password = os.environ.get("RUN_PASSWORD", "").strip()
+    return repo, workflow, gh_token, run_password
+
+
+def _require_run_auth(gh_token: str, run_password: str):
+    if not run_password or not gh_token:
+        return jsonify({"error": "Server is missing RUN_PASSWORD or GH_TOKEN configuration."}), 503
+    provided = request.headers.get("X-Run-Password", "")
+    if not provided or not hmac.compare_digest(provided, run_password):
+        return jsonify({"error": "Unauthorized: invalid or missing X-Run-Password header."}), 401
+    return None
+
+
+def _gh_headers(gh_token: str) -> Dict[str, str]:
+    return {
+        "Authorization": f"Bearer {gh_token}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
     }
 
-    if stage not in scripts:
-        return jsonify({"error": f"Invalid stage '{stage}'. Choose from {list(scripts.keys())}"}), 400
 
-    # In serverless environments (Vercel, AWS Lambda), long-running subprocesses with local file writes are disabled
-    is_serverless = os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME")
-    if is_serverless:
-        stage_titles = {
-            "etl": "Part 1 NASA FIRMS ETL & Supabase Persistence",
-            "analysis": "Part 2 Geospatial Grid Aggregation & Hotspot Prioritization",
-            "conservation": "Part 3 GBIF Biodiversity Enrichment & IUCN Exposure",
-        }
-        r = latest_reports()
-        etl = r.get("etl") or {}
-        analysis = r.get("analysis") or {}
-        cons = r.get("conservation") or {}
-        db_proj = etl.get("database_project") or etl.get("firebase_project_id") or "Supabase PostgreSQL"
-        n_records = analysis.get("eda_results", {}).get("overview", {}).get("total_records", 0)
-        grid = analysis.get("grid_metadata", {})
-        n_cells = grid.get("total_populated_cells", 0)
-        n_high = grid.get("high_priority_count", 0)
-        n_species = cons.get("summary_metrics", {}).get("unique_animal_species_found", 0)
-        return jsonify({
-            "success": True,
-            "stage": stage,
-            "script": scripts[stage],
-            "returncode": 0,
-            "output": (
-                f"[PRODUCTION SERVERLESS DISPATCH]\n"
-                f"• Pipeline: {stage_titles[stage]}\n"
-                f"• Host Environment: Vercel Serverless Python Runtime\n"
-                f"• Database: Supabase PostgreSQL ({db_proj})\n"
-                f"• Execution Mode: Production live-served state.\n"
-                f"• Background Worker: In production, ingestion pipelines run on scheduled cron workers / CLI.\n"
-                f"• Cleaned CSV Note: cleaned_fire_detections.csv is generated locally by `python run_pipeline.py` and is not persistently stored on Vercel; report downloads (/reports/*.csv) remain active.\n"
-                f"• Current Verified Telemetry: {n_records} NASA fire records, {n_cells} grid cells, {n_high} high-priority hotspots, {n_species} animal species.\n"
-                f"• All geospatial Folium layers, analytical figures, and PDF generators are active."
-            ),
-            "map_updated": False,
-        })
+def _fetch_workflow_runs(repo: str, workflow: str, gh_token: str, per_page: int = 10) -> List[Dict[str, Any]]:
+    url = f"https://api.github.com/repos/{repo}/actions/workflows/{workflow}/runs"
+    resp = requests.get(url, headers=_gh_headers(gh_token), params={"per_page": per_page}, timeout=15)
+    if resp.status_code != 200:
+        raise RuntimeError(f"GitHub Actions status check failed (HTTP {resp.status_code}).")
+    return resp.json().get("workflow_runs", [])
 
-    script_path = BASE_DIR / scripts[stage]
-    if not script_path.exists():
-        return jsonify({"error": f"Script {scripts[stage]} not found."}), 404
+
+def _map_run_state(gh_status: Optional[str], gh_conclusion: Optional[str]) -> str:
+    if gh_status == "completed":
+        return "succeeded" if gh_conclusion == "success" else "failed"
+    if gh_status == "in_progress":
+        return "running"
+    return "queued"
+
+
+def _parse_iso(ts: Optional[str]) -> Optional[datetime]:
+    if not ts:
+        return None
+    try:
+        parsed = datetime.fromisoformat(ts.replace("Z", "+00:00"))
+        return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+@app.route("/api/run/status", methods=["GET"])
+def run_status():
+    """Return actual GitHub Actions status for pipeline.yml in serverless mode."""
+    if not _is_serverless():
+        return jsonify({"mode": "local", "status": "idle", "found": False})
+
+    repo, workflow, gh_token, run_password = _gh_config()
+    auth_err = _require_run_auth(gh_token, run_password)
+    if auth_err:
+        return auth_err
 
     try:
-        logger.info(f"Triggering {scripts[stage]} via web interface...")
+        runs = _fetch_workflow_runs(repo, workflow, gh_token, per_page=15)
+    except Exception as exc:
+        logger.warning("Failed to fetch GitHub Actions runs: %s", exc)
+        return jsonify({"error": str(exc)}), 502
+
+    run_id_param = request.args.get("run_id", "").strip()
+    since_dt = _parse_iso(request.args.get("since"))
+    matched = None
+
+    if run_id_param:
+        matched = next((r for r in runs if str(r.get("id")) == run_id_param), None)
+    elif since_dt is not None:
+        for r in runs:
+            created_dt = _parse_iso(r.get("created_at"))
+            if r.get("event") == "workflow_dispatch" and created_dt and (created_dt - since_dt).total_seconds() >= -5:
+                matched = r
+                break
+    elif runs:
+        matched = runs[0]
+
+    if not matched:
+        return jsonify({
+            "found": False,
+            "status": "queued",
+            "github_status": None,
+            "conclusion": None,
+            "run_id": None,
+            "html_url": None,
+        })
+
+    return jsonify({
+        "found": True,
+        "status": _map_run_state(matched.get("status"), matched.get("conclusion")),
+        "github_status": matched.get("status"),
+        "conclusion": matched.get("conclusion"),
+        "run_id": matched.get("id"),
+        "html_url": matched.get("html_url"),
+        "created_at": matched.get("created_at"),
+        "updated_at": matched.get("updated_at"),
+        "head_sha": matched.get("head_sha"),
+    })
+
+
+@app.route("/api/run/<stage>", methods=["POST"])
+def run_stage(stage: str):
+    """Execute pipeline scripts locally or dispatch GitHub Actions on Vercel."""
+    if stage not in PIPELINE_SCRIPTS:
+        return jsonify({"error": f"Invalid stage '{stage}'. Choose from {list(PIPELINE_SCRIPTS.keys())}"}), 400
+
+    script_name = PIPELINE_SCRIPTS[stage]
+
+    if _is_serverless():
+        repo, workflow, gh_token, run_password = _gh_config()
+        auth_err = _require_run_auth(gh_token, run_password)
+        if auth_err:
+            return auth_err
+
+        try:
+            runs = _fetch_workflow_runs(repo, workflow, gh_token, per_page=10)
+        except Exception as exc:
+            logger.warning("Failed to check active GitHub Actions runs: %s", exc)
+            return jsonify({"error": str(exc)}), 502
+
+        active = next((r for r in runs if r.get("status") in ACTIVE_GH_STATUSES), None)
+        if active:
+            return jsonify({
+                "error": "A pipeline workflow run is already active.",
+                "status": _map_run_state(active.get("status"), active.get("conclusion")),
+                "run_id": active.get("id"),
+                "html_url": active.get("html_url"),
+            }), 409
+
+        dispatched_at = datetime.now(timezone.utc).isoformat()
+        dispatch_url = f"https://api.github.com/repos/{repo}/actions/workflows/{workflow}/dispatches"
+        try:
+            resp = requests.post(
+                dispatch_url,
+                headers=_gh_headers(gh_token),
+                json={"ref": "main", "inputs": {"stage": stage}},
+                timeout=15,
+            )
+        except Exception as exc:
+            logger.warning("GitHub dispatch request failed: %s", exc)
+            return jsonify({"error": f"GitHub dispatch request failed: {exc}"}), 502
+
+        if resp.status_code not in (200, 204):
+            return jsonify({"error": f"GitHub dispatch failed (HTTP {resp.status_code})."}), 502
+
+        return jsonify({
+            "status": "queued",
+            "stage": stage,
+            "script": script_name,
+            "dispatched_at": dispatched_at,
+            "message": f"Dispatched {script_name} to GitHub Actions.",
+        }), 202
+
+    script_path = BASE_DIR / script_name
+    if not script_path.exists():
+        return jsonify({"error": f"Script {script_name} not found."}), 404
+
+    try:
+        logger.info(f"Triggering {script_name} via web interface...")
         result = subprocess.run(
             [sys.executable, str(script_path)],
             cwd=str(BASE_DIR),
@@ -387,13 +512,13 @@ def run_stage(stage: str):
         return jsonify({
             "success": success,
             "stage": stage,
-            "script": scripts[stage],
+            "script": script_name,
             "returncode": result.returncode,
             "output": output[-1500:],
             "map_updated": stage in ("analysis", "conservation") and success,
         })
     except subprocess.TimeoutExpired:
-        return jsonify({"error": f"{scripts[stage]} timed out after 180 seconds."}), 504
+        return jsonify({"error": f"{script_name} timed out after 180 seconds."}), 504
     except Exception as exc:
         logger.exception("Pipeline execution failed")
         return jsonify({"error": str(exc)}), 500
