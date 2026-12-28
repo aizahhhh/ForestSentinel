@@ -57,7 +57,10 @@ class IUCNClient:
             max_retries: Maximum retry attempts for transient errors.
         """
         self.api_token = api_token.strip() if api_token and api_token.strip() else None
-        self.base_url = (base_url or self.DEFAULT_BASE_URL).rstrip("/")
+        cleaned_base = (base_url or self.DEFAULT_BASE_URL).rstrip("/")
+        if cleaned_base.endswith("/api/v4"):
+            cleaned_base = cleaned_base[: -len("/api/v4")]
+        self.base_url = cleaned_base
         self.repository = repository
         self.timeout = max(5, int(timeout_seconds))
         self.max_retries = max(1, int(max_retries))
@@ -152,9 +155,17 @@ class IUCNClient:
         Returns:
             Normalized assessment dictionary.
         """
-        encoded_name = urllib.parse.quote(scientific_name)
-        # Primary v4 taxa endpoint
-        url = f"{self.base_url}/api/v4/taxa/scientific_name?name={encoded_name}"
+        parts = scientific_name.split()
+        if len(parts) < 2:
+            return {
+                "scientific_name": scientific_name,
+                "iucn_category": None,
+                "iucn_assessment_date": None,
+                "iucn_verified": False,
+                "iucn_source": "unavailable",
+            }
+        query = urllib.parse.urlencode({"genus_name": parts[0], "species_name": parts[1]})
+        url = f"{self.base_url}/api/v4/taxa/scientific_name?{query}"
 
         headers = {
             "Authorization": f"Bearer {self.api_token}",

@@ -96,3 +96,24 @@ def test_in_memory_caching_avoids_repeated_requests():
         # Same result, but _fetch_from_api called only once
         assert res1 == res2
         assert mock_fetch.call_count == 1
+
+
+def test_fetch_uses_genus_and_species_params_and_normalizes_base_url():
+    """Verify IUCN v4 request uses genus_name/species_name and strips trailing /api/v4."""
+    client = IUCNClient(api_token="test_token", base_url="https://api.iucnredlist.org/api/v4")
+    assert client.base_url == "https://api.iucnredlist.org"
+
+    mock_resp = MagicMock()
+    mock_resp.getcode.return_value = 200
+    mock_resp.read.return_value = b'{"assessments":[{"latest":true,"red_list_category_code":"NT","year_published":"2017"}]}'
+    mock_resp.__enter__.return_value = mock_resp
+    mock_resp.__exit__.return_value = False
+
+    with patch("urllib.request.urlopen", return_value=mock_resp) as mock_open:
+        result = client.get_species_assessment("Panthera onca")
+
+    req = mock_open.call_args.args[0]
+    assert req.full_url == "https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Panthera&species_name=onca"
+    assert result["iucn_verified"] is True
+    assert result["iucn_category"] == "NT"
+    assert result["iucn_assessment_date"] == "2017"
