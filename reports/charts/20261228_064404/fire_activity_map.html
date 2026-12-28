@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_b0fcc3754fbe3c4e47c0b34ab0609bbb {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+        <div style="
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            z-index: 9999;
+            background-color: white;
+            padding: 14px 18px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            line-height: 1.5;
+            max-width: 320px;
+        ">
+            <h4 style="margin: 0 0 6px 0; color: #274E3C; font-size: 13px;">
+                ForestSentinel Fire Priority Zones
+            </h4>
+            <div style="display: flex; align-items: center; margin-bottom: 4px;">
+                <span style="background: #B8473F; width: 14px; height: 14px; display: inline-block; margin-right: 8px; border-radius: 2px;"></span>
+                <b>High Priority</b> (Score ≥ 70)
+            </div>
+            <div style="display: flex; align-items: center; margin-bottom: 4px;">
+                <span style="background: #D79A32; width: 14px; height: 14px; display: inline-block; margin-right: 8px; border-radius: 2px;"></span>
+                <b>Medium Priority</b> (Score 35 – 69)
+            </div>
+            <div style="display: flex; align-items: center; margin-bottom: 8px;">
+                <span style="background: #5C8A69; width: 14px; height: 14px; display: inline-block; margin-right: 8px; border-radius: 2px;"></span>
+                <b>Low Priority</b> (Score &lt; 35)
+            </div>
+            <hr style="margin: 6px 0; border: 0; border-top: 1px solid #eee;">
+            <p style="margin: 0; font-size: 10px; color: #666;">
+                <b>Scientific Notice:</b> NASA FIRMS records active-fire / thermal-anomaly detections.
+                Priority labels are analytical rankings, not wildfire predictions or emergency warnings.
+            </p>
+        </div>
+        
+    
+            <div class="folium-map" id="map_b0fcc3754fbe3c4e47c0b34ab0609bbb" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_b0fcc3754fbe3c4e47c0b34ab0609bbb = L.map(
+                "map_b0fcc3754fbe3c4e47c0b34ab0609bbb",
+                {
+                    center: [-8.675050434782609, -60.12821434782609],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 7,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_b0fcc3754fbe3c4e47c0b34ab0609bbb);
+
+            
+
+        
+    
+            var tile_layer_ebf4f6c5b39570eed500617b7035b9c3 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_ebf4f6c5b39570eed500617b7035b9c3.addTo(map_b0fcc3754fbe3c4e47c0b34ab0609bbb);
+        
+    
+            var feature_group_9c4e4bdcc233e243d782ae02aff059f5 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var rectangle_8861d85cfb98aa332c630eccafe2606e = L.rectangle(
+                [[-9.5, -60.5], [-9.25, -60.25]],
+                {"bubblingMouseEvents": true, "color": "#B8473F", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B8473F", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_9c4e4bdcc233e243d782ae02aff059f5);
+        
+    
+        var popup_c73d9101bd3ad0059dc0053517fae8df = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_c0ee4f4c9cb0552f772a99d7f564657e = $(`<div id="html_c0ee4f4c9cb0552f772a99d7f564657e" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 12px; width: 230px;">                 <b style="color: #B8473F; font-size: 14px;">grid_-9.50_-60.50</b><br>                 <b>Priority Classification:</b> <span style="color: #B8473F; font-weight: bold;">High Priority</span><br>                 <b>Priority Score:</b> 84.9 / 100<br>                 <b>Total Detections:</b> 5<br>                 <b>Recent (48h):</b> 5<br>                 <b>Mean FRP:</b> 8.9 MW<br>                 <hr style="margin: 6px 0; border: 0; border-top: 1px solid #ccc;">                 <small style="color: #555;">High Priority (Score: 84.94): Elevated fire activity with 5 total detections, 5 recent observations (last 48h), and average FRP of 8.9 MW.</small>             </div>             </div>`)[0];
+                popup_c73d9101bd3ad0059dc0053517fae8df.setContent(html_c0ee4f4c9cb0552f772a99d7f564657e);
+            
+        
+
+        rectangle_8861d85cfb98aa332c630eccafe2606e.bindPopup(popup_c73d9101bd3ad0059dc0053517fae8df)
+        ;
+
+        
+    
+    
+            rectangle_8861d85cfb98aa332c630eccafe2606e.bindTooltip(
+                `<div>
+                     grid_-9.50_-60.50 - High Priority (Score: 84.9)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var rectangle_64282727f9085199c75d03831d57ffbe = L.rectangle(
+                [[-9.25, -59.5], [-9.0, -59.25]],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_9c4e4bdcc233e243d782ae02aff059f5);
+        
+    
+        var popup_64a610bc86924ff9aaebc5e7618ccb3b = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_768ec4a321e1f033c2effd822ac64ec4 = $(`<div id="html_768ec4a321e1f033c2effd822ac64ec4" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 12px; width: 230px;">                 <b style="color: #5C8A69; font-size: 14px;">grid_-9.25_-59.50</b><br>                 <b>Priority Classification:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority</span><br>                 <b>Priority Score:</b> 33.5 / 100<br>                 <b>Total Detections:</b> 2<br>                 <b>Recent (48h):</b> 2<br>                 <b>Mean FRP:</b> 13.5 MW<br>                 <hr style="margin: 6px 0; border: 0; border-top: 1px solid #ccc;">                 <small style="color: #555;">Low Priority (Score: 33.55): Lower relative detection volume (2 detections) and limited recent activity.</small>             </div>             </div>`)[0];
+                popup_64a610bc86924ff9aaebc5e7618ccb3b.setContent(html_768ec4a321e1f033c2effd822ac64ec4);
+            
+        
+
+        rectangle_64282727f9085199c75d03831d57ffbe.bindPopup(popup_64a610bc86924ff9aaebc5e7618ccb3b)
+        ;
+
+        
+    
+    
+            rectangle_64282727f9085199c75d03831d57ffbe.bindTooltip(
+                `<div>
+                     grid_-9.25_-59.50 - Low Priority (Score: 33.5)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var rectangle_e4e971f198da0ec6073ecd15ed3e1d6b = L.rectangle(
+                [[-8.0, -61.75], [-7.75, -61.5]],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_9c4e4bdcc233e243d782ae02aff059f5);
+        
+    
+        var popup_91ac18849a467402f010e408e7b3ac57 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_00752a3e7186fb27918f59732d2692b1 = $(`<div id="html_00752a3e7186fb27918f59732d2692b1" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 12px; width: 230px;">                 <b style="color: #5C8A69; font-size: 14px;">grid_-8.00_-61.75</b><br>                 <b>Priority Classification:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority</span><br>                 <b>Priority Score:</b> 29.8 / 100<br>                 <b>Total Detections:</b> 2<br>                 <b>Recent (48h):</b> 2<br>                 <b>Mean FRP:</b> 8.3 MW<br>                 <hr style="margin: 6px 0; border: 0; border-top: 1px solid #ccc;">                 <small style="color: #555;">Low Priority (Score: 29.8): Lower relative detection volume (2 detections) and limited recent activity.</small>             </div>             </div>`)[0];
+                popup_91ac18849a467402f010e408e7b3ac57.setContent(html_00752a3e7186fb27918f59732d2692b1);
+            
+        
+
+        rectangle_e4e971f198da0ec6073ecd15ed3e1d6b.bindPopup(popup_91ac18849a467402f010e408e7b3ac57)
+        ;
+
+        
+    
+    
+            rectangle_e4e971f198da0ec6073ecd15ed3e1d6b.bindTooltip(
+                `<div>
+                     grid_-8.00_-61.75 - Low Priority (Score: 29.8)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var rectangle_d4770b96aed39bb9357867728fbe1830 = L.rectangle(
+                [[-7.75, -61.5], [-7.5, -61.25]],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_9c4e4bdcc233e243d782ae02aff059f5);
+        
+    
+        var popup_79a8b0112dedd7194c25ed7d28e2d64f = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_6f5233c3d1b4619260abc025338ab9fc = $(`<div id="html_6f5233c3d1b4619260abc025338ab9fc" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 12px; width: 230px;">                 <b style="color: #5C8A69; font-size: 14px;">grid_-7.75_-61.50</b><br>                 <b>Priority Classification:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority</span><br>                 <b>Priority Score:</b> 27.5 / 100<br>                 <b>Total Detections:</b> 2<br>                 <b>Recent (48h):</b> 2<br>                 <b>Mean FRP:</b> 10.7 MW<br>                 <hr style="margin: 6px 0; border: 0; border-top: 1px solid #ccc;">                 <small style="color: #555;">Low Priority (Score: 27.54): Lower relative detection volume (2 detections) and limited recent activity.</small>             </div>             </div>`)[0];
+                popup_79a8b0112dedd7194c25ed7d28e2d64f.setContent(html_6f5233c3d1b4619260abc025338ab9fc);
+            
+        
+
+        rectangle_d4770b96aed39bb9357867728fbe1830.bindPopup(popup_79a8b0112dedd7194c25ed7d28e2d64f)
+        ;
+
+        
+    
+    
+            rectangle_d4770b96aed39bb9357867728fbe1830.bindTooltip(
+                `<div>
+                     grid_-7.75_-61.50 - Low Priority (Score: 27.5)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var rectangle_7c066ae2b743d65cbfb15d1af6d1d723 = L.rectangle(
+                [[-7.75, -61.75], [-7.5, -61.5]],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_9c4e4bdcc233e243d782ae02aff059f5);
+        
+    
+        var popup_0e83d02a2f1cb7fd9a33ef4e8bf659a8 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_0af29becda269ef9fc681e87eca5df1c = $(`<div id="html_0af29becda269ef9fc681e87eca5df1c" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 12px; width: 230px;">                 <b style="color: #5C8A69; font-size: 14px;">grid_-7.75_-61.75</b><br>                 <b>Priority Classification:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority</span><br>                 <b>Priority Score:</b> 25.2 / 100<br>                 <b>Total Detections:</b> 2<br>                 <b>Recent (48h):</b> 2<br>                 <b>Mean FRP:</b> 2.1 MW<br>                 <hr style="margin: 6px 0; border: 0; border-top: 1px solid #ccc;">                 <small style="color: #555;">Low Priority (Score: 25.25): Lower relative detection volume (2 detections) and limited recent activity.</small>             </div>             </div>`)[0];
+                popup_0e83d02a2f1cb7fd9a33ef4e8bf659a8.setContent(html_0af29becda269ef9fc681e87eca5df1c);
+            
+        
+
+        rectangle_7c066ae2b743d65cbfb15d1af6d1d723.bindPopup(popup_0e83d02a2f1cb7fd9a33ef4e8bf659a8)
+        ;
+
+        
+    
+    
+            rectangle_7c066ae2b743d65cbfb15d1af6d1d723.bindTooltip(
+                `<div>
+                     grid_-7.75_-61.75 - Low Priority (Score: 25.2)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var rectangle_894c054210d7f3204c144138d11d60ab = L.rectangle(
+                [[-9.5, -59.75], [-9.25, -59.5]],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_9c4e4bdcc233e243d782ae02aff059f5);
+        
+    
+        var popup_e9c0cef81630e71bb333426940246ccf = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_3623775ec26141f381df229c4d702b04 = $(`<div id="html_3623775ec26141f381df229c4d702b04" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 12px; width: 230px;">                 <b style="color: #5C8A69; font-size: 14px;">grid_-9.50_-59.75</b><br>                 <b>Priority Classification:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority</span><br>                 <b>Priority Score:</b> 22.0 / 100<br>                 <b>Total Detections:</b> 1<br>                 <b>Recent (48h):</b> 0<br>                 <b>Mean FRP:</b> 29.4 MW<br>                 <hr style="margin: 6px 0; border: 0; border-top: 1px solid #ccc;">                 <small style="color: #555;">Low Priority (Score: 22.0): Lower relative detection volume (1 detections) and limited recent activity.</small>             </div>             </div>`)[0];
+                popup_e9c0cef81630e71bb333426940246ccf.setContent(html_3623775ec26141f381df229c4d702b04);
+            
+        
+
+        rectangle_894c054210d7f3204c144138d11d60ab.bindPopup(popup_e9c0cef81630e71bb333426940246ccf)
+        ;
+
+        
+    
+    
+            rectangle_894c054210d7f3204c144138d11d60ab.bindTooltip(
+                `<div>
+                     grid_-9.50_-59.75 - Low Priority (Score: 22.0)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var rectangle_48b2197c4baae238c2c1633a5844f677 = L.rectangle(
+                [[-9.75, -60.0], [-9.5, -59.75]],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_9c4e4bdcc233e243d782ae02aff059f5);
+        
+    
+        var popup_a3ae341d2275234ce8cc9eb453d946d3 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_17f6419900c11856f0aa0e1bb4a9d978 = $(`<div id="html_17f6419900c11856f0aa0e1bb4a9d978" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 12px; width: 230px;">                 <b style="color: #5C8A69; font-size: 14px;">grid_-9.75_-60.00</b><br>                 <b>Priority Classification:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority</span><br>                 <b>Priority Score:</b> 21.9 / 100<br>                 <b>Total Detections:</b> 2<br>                 <b>Recent (48h):</b> 0<br>                 <b>Mean FRP:</b> 11.2 MW<br>                 <hr style="margin: 6px 0; border: 0; border-top: 1px solid #ccc;">                 <small style="color: #555;">Low Priority (Score: 21.87): Lower relative detection volume (2 detections) and limited recent activity.</small>             </div>             </div>`)[0];
+                popup_a3ae341d2275234ce8cc9eb453d946d3.setContent(html_17f6419900c11856f0aa0e1bb4a9d978);
+            
+        
+
+        rectangle_48b2197c4baae238c2c1633a5844f677.bindPopup(popup_a3ae341d2275234ce8cc9eb453d946d3)
+        ;
+
+        
+    
+    
+            rectangle_48b2197c4baae238c2c1633a5844f677.bindTooltip(
+                `<div>
+                     grid_-9.75_-60.00 - Low Priority (Score: 21.9)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var rectangle_735c259669190e8e342c62059e85547c = L.rectangle(
+                [[-9.5, -59.25], [-9.25, -59.0]],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_9c4e4bdcc233e243d782ae02aff059f5);
+        
+    
+        var popup_734ba6074130c65507e958735020e329 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_54c7145cf06a03352f8458f658ffa744 = $(`<div id="html_54c7145cf06a03352f8458f658ffa744" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 12px; width: 230px;">                 <b style="color: #5C8A69; font-size: 14px;">grid_-9.50_-59.25</b><br>                 <b>Priority Classification:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority</span><br>                 <b>Priority Score:</b> 21.2 / 100<br>                 <b>Total Detections:</b> 2<br>                 <b>Recent (48h):</b> 0<br>                 <b>Mean FRP:</b> 10.3 MW<br>                 <hr style="margin: 6px 0; border: 0; border-top: 1px solid #ccc;">                 <small style="color: #555;">Low Priority (Score: 21.22): Lower relative detection volume (2 detections) and limited recent activity.</small>             </div>             </div>`)[0];
+                popup_734ba6074130c65507e958735020e329.setContent(html_54c7145cf06a03352f8458f658ffa744);
+            
+        
+
+        rectangle_735c259669190e8e342c62059e85547c.bindPopup(popup_734ba6074130c65507e958735020e329)
+        ;
+
+        
+    
+    
+            rectangle_735c259669190e8e342c62059e85547c.bindTooltip(
+                `<div>
+                     grid_-9.50_-59.25 - Low Priority (Score: 21.2)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var rectangle_38763e59ea9ec34b05cfe44fa5a3d8c8 = L.rectangle(
+                [[-10.0, -58.5], [-9.75, -58.25]],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_9c4e4bdcc233e243d782ae02aff059f5);
+        
+    
+        var popup_c97f205cc80bb29f4eabfb7a0e5cedf5 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_35f817fb31d34b7de01b6897978a0eb8 = $(`<div id="html_35f817fb31d34b7de01b6897978a0eb8" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 12px; width: 230px;">                 <b style="color: #5C8A69; font-size: 14px;">grid_-10.00_-58.50</b><br>                 <b>Priority Classification:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority</span><br>                 <b>Priority Score:</b> 17.2 / 100<br>                 <b>Total Detections:</b> 1<br>                 <b>Recent (48h):</b> 1<br>                 <b>Mean FRP:</b> 16.1 MW<br>                 <hr style="margin: 6px 0; border: 0; border-top: 1px solid #ccc;">                 <small style="color: #555;">Low Priority (Score: 17.23): Lower relative detection volume (1 detections) and limited recent activity.</small>             </div>             </div>`)[0];
+                popup_c97f205cc80bb29f4eabfb7a0e5cedf5.setContent(html_35f817fb31d34b7de01b6897978a0eb8);
+            
+        
+
+        rectangle_38763e59ea9ec34b05cfe44fa5a3d8c8.bindPopup(popup_c97f205cc80bb29f4eabfb7a0e5cedf5)
+        ;
+
+        
+    
+    
+            rectangle_38763e59ea9ec34b05cfe44fa5a3d8c8.bindTooltip(
+                `<div>
+                     grid_-10.00_-58.50 - Low Priority (Score: 17.2)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var rectangle_57d4fad8e5b992cd82d505f49b163cf1 = L.rectangle(
+                [[-9.5, -61.5], [-9.25, -61.25]],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_9c4e4bdcc233e243d782ae02aff059f5);
+        
+    
+        var popup_0f200be44ec020010962f038945d6374 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_ab0238a963fdf54e905f8d44e610cec7 = $(`<div id="html_ab0238a963fdf54e905f8d44e610cec7" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 12px; width: 230px;">                 <b style="color: #5C8A69; font-size: 14px;">grid_-9.50_-61.50</b><br>                 <b>Priority Classification:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority</span><br>                 <b>Priority Score:</b> 10.7 / 100<br>                 <b>Total Detections:</b> 1<br>                 <b>Recent (48h):</b> 1<br>                 <b>Mean FRP:</b> 7.2 MW<br>                 <hr style="margin: 6px 0; border: 0; border-top: 1px solid #ccc;">                 <small style="color: #555;">Low Priority (Score: 10.74): Lower relative detection volume (1 detections) and limited recent activity.</small>             </div>             </div>`)[0];
+                popup_0f200be44ec020010962f038945d6374.setContent(html_ab0238a963fdf54e905f8d44e610cec7);
+            
+        
+
+        rectangle_57d4fad8e5b992cd82d505f49b163cf1.bindPopup(popup_0f200be44ec020010962f038945d6374)
+        ;
+
+        
+    
+    
+            rectangle_57d4fad8e5b992cd82d505f49b163cf1.bindTooltip(
+                `<div>
+                     grid_-9.50_-61.50 - Low Priority (Score: 10.7)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var rectangle_0ea06c7535448fce22fea890cf7588c5 = L.rectangle(
+                [[-7.0, -59.5], [-6.75, -59.25]],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_9c4e4bdcc233e243d782ae02aff059f5);
+        
+    
+        var popup_3d9a4f05904c2a93b8a5a38ad2eb0e9c = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_477278846e4e41cb5cb4423e0db1b009 = $(`<div id="html_477278846e4e41cb5cb4423e0db1b009" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 12px; width: 230px;">                 <b style="color: #5C8A69; font-size: 14px;">grid_-7.00_-59.50</b><br>                 <b>Priority Classification:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority</span><br>                 <b>Priority Score:</b> 10.3 / 100<br>                 <b>Total Detections:</b> 1<br>                 <b>Recent (48h):</b> 1<br>                 <b>Mean FRP:</b> 6.7 MW<br>                 <hr style="margin: 6px 0; border: 0; border-top: 1px solid #ccc;">                 <small style="color: #555;">Low Priority (Score: 10.33): Lower relative detection volume (1 detections) and limited recent activity.</small>             </div>             </div>`)[0];
+                popup_3d9a4f05904c2a93b8a5a38ad2eb0e9c.setContent(html_477278846e4e41cb5cb4423e0db1b009);
+            
+        
+
+        rectangle_0ea06c7535448fce22fea890cf7588c5.bindPopup(popup_3d9a4f05904c2a93b8a5a38ad2eb0e9c)
+        ;
+
+        
+    
+    
+            rectangle_0ea06c7535448fce22fea890cf7588c5.bindTooltip(
+                `<div>
+                     grid_-7.00_-59.50 - Low Priority (Score: 10.3)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var rectangle_ffd8ce50a96a71247068f33ba9a943fe = L.rectangle(
+                [[-9.25, -59.0], [-9.0, -58.75]],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_9c4e4bdcc233e243d782ae02aff059f5);
+        
+    
+        var popup_fac6067b228ff01d3998f8a6df0c3c29 = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_8ab36d06b97a940f627d0c4789be538b = $(`<div id="html_8ab36d06b97a940f627d0c4789be538b" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 12px; width: 230px;">                 <b style="color: #5C8A69; font-size: 14px;">grid_-9.25_-59.00</b><br>                 <b>Priority Classification:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority</span><br>                 <b>Priority Score:</b> 8.4 / 100<br>                 <b>Total Detections:</b> 1<br>                 <b>Recent (48h):</b> 1<br>                 <b>Mean FRP:</b> 4.1 MW<br>                 <hr style="margin: 6px 0; border: 0; border-top: 1px solid #ccc;">                 <small style="color: #555;">Low Priority (Score: 8.44): Lower relative detection volume (1 detections) and limited recent activity.</small>             </div>             </div>`)[0];
+                popup_fac6067b228ff01d3998f8a6df0c3c29.setContent(html_8ab36d06b97a940f627d0c4789be538b);
+            
+        
+
+        rectangle_ffd8ce50a96a71247068f33ba9a943fe.bindPopup(popup_fac6067b228ff01d3998f8a6df0c3c29)
+        ;
+
+        
+    
+    
+            rectangle_ffd8ce50a96a71247068f33ba9a943fe.bindTooltip(
+                `<div>
+                     grid_-9.25_-59.00 - Low Priority (Score: 8.4)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var rectangle_5c86e2f9c3da226e2911693e440e9e2d = L.rectangle(
+                [[-6.5, -58.25], [-6.25, -58.0]],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.15, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 1.5}
+            ).addTo(feature_group_9c4e4bdcc233e243d782ae02aff059f5);
+        
+    
+        var popup_b04f05f601ff2b7da1b8ec3d12bdec0e = L.popup({
+  "maxWidth": 280,
+});
+
+        
+            
+                var html_3f2959a567522f7f690c8b05f168e73f = $(`<div id="html_3f2959a567522f7f690c8b05f168e73f" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 12px; width: 230px;">                 <b style="color: #5C8A69; font-size: 14px;">grid_-6.50_-58.25</b><br>                 <b>Priority Classification:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority</span><br>                 <b>Priority Score:</b> 8.4 / 100<br>                 <b>Total Detections:</b> 1<br>                 <b>Recent (48h):</b> 0<br>                 <b>Mean FRP:</b> 10.9 MW<br>                 <hr style="margin: 6px 0; border: 0; border-top: 1px solid #ccc;">                 <small style="color: #555;">Low Priority (Score: 8.41): Lower relative detection volume (1 detections) and limited recent activity.</small>             </div>             </div>`)[0];
+                popup_b04f05f601ff2b7da1b8ec3d12bdec0e.setContent(html_3f2959a567522f7f690c8b05f168e73f);
+            
+        
+
+        rectangle_5c86e2f9c3da226e2911693e440e9e2d.bindPopup(popup_b04f05f601ff2b7da1b8ec3d12bdec0e)
+        ;
+
+        
+    
+    
+            rectangle_5c86e2f9c3da226e2911693e440e9e2d.bindTooltip(
+                `<div>
+                     grid_-6.50_-58.25 - Low Priority (Score: 8.4)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_9c4e4bdcc233e243d782ae02aff059f5.addTo(map_b0fcc3754fbe3c4e47c0b34ab0609bbb);
+        
+    
+            var feature_group_057b24ebff0fd985dca85e093bb2a6ac = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_e3087fc2ef2788bee61d35252ccd50c6 = L.circleMarker(
+                [-7.78582, -61.61529],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_057b24ebff0fd985dca85e093bb2a6ac);
+        
+    
+        var popup_3429f4fd68748195f6cd5e5ad84484fc = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_c049811d61d53bfb92f362c2c72a7c76 = $(`<div id="html_c049811d61d53bfb92f362c2c72a7c76" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 11px; width: 220px;">                 <b style="color: #274E3C; font-size: 12px;">Active-Fire Detection</b><br>                 <b>Observation:</b> 2026-12-26 17:43 UTC<br>                 <b>Coordinates:</b> -7.7858, -61.6153<br>                 <b>Confidence:</b> n<br>                 <b>FRP:</b> 8.3 MW<br>                 <b>Sensor:</b> N21 (VIIRS)<br>                 <hr style="margin: 4px 0; border: 0; border-top: 1px solid #ccc;">                 <b>Grid Zone:</b> grid_-8.00_-61.75<br>                 <b>Zone Priority:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority (29.8)</span>             </div>             </div>`)[0];
+                popup_3429f4fd68748195f6cd5e5ad84484fc.setContent(html_c049811d61d53bfb92f362c2c72a7c76);
+            
+        
+
+        circle_marker_e3087fc2ef2788bee61d35252ccd50c6.bindPopup(popup_3429f4fd68748195f6cd5e5ad84484fc)
+        ;
+
+        
+    
+    
+            circle_marker_e3087fc2ef2788bee61d35252ccd50c6.bindTooltip(
+                `<div>
+                     Observation: 2026-12-26 17:43 UTC | FRP: 8.3 MW
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_48231a79a3b6a68819ce81e8479f9776 = L.circleMarker(
+                [-7.78247, -61.61582],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_057b24ebff0fd985dca85e093bb2a6ac);
+        
+    
+        var popup_a09ad079bb5ab74c08cecdb1603b85ae = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_99300f9aef123dc796d80825e14a5e86 = $(`<div id="html_99300f9aef123dc796d80825e14a5e86" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 11px; width: 220px;">                 <b style="color: #274E3C; font-size: 12px;">Active-Fire Detection</b><br>                 <b>Observation:</b> 2026-12-26 17:43 UTC<br>                 <b>Coordinates:</b> -7.7825, -61.6158<br>                 <b>Confidence:</b> n<br>                 <b>FRP:</b> 8.3 MW<br>                 <b>Sensor:</b> N21 (VIIRS)<br>                 <hr style="margin: 4px 0; border: 0; border-top: 1px solid #ccc;">                 <b>Grid Zone:</b> grid_-8.00_-61.75<br>                 <b>Zone Priority:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority (29.8)</span>             </div>             </div>`)[0];
+                popup_a09ad079bb5ab74c08cecdb1603b85ae.setContent(html_99300f9aef123dc796d80825e14a5e86);
+            
+        
+
+        circle_marker_48231a79a3b6a68819ce81e8479f9776.bindPopup(popup_a09ad079bb5ab74c08cecdb1603b85ae)
+        ;
+
+        
+    
+    
+            circle_marker_48231a79a3b6a68819ce81e8479f9776.bindTooltip(
+                `<div>
+                     Observation: 2026-12-26 17:43 UTC | FRP: 8.3 MW
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e133049802ca95926f581c9f99af219b = L.circleMarker(
+                [-7.58174, -61.31641],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_057b24ebff0fd985dca85e093bb2a6ac);
+        
+    
+        var popup_a18577f7c6fcde0c0cec71b5f6cbd156 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_e2a79aa5cf529867bb90b5569c92808c = $(`<div id="html_e2a79aa5cf529867bb90b5569c92808c" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 11px; width: 220px;">                 <b style="color: #274E3C; font-size: 12px;">Active-Fire Detection</b><br>                 <b>Observation:</b> 2026-12-26 17:43 UTC<br>                 <b>Coordinates:</b> -7.5817, -61.3164<br>                 <b>Confidence:</b> l<br>                 <b>FRP:</b> 11.1 MW<br>                 <b>Sensor:</b> N21 (VIIRS)<br>                 <hr style="margin: 4px 0; border: 0; border-top: 1px solid #ccc;">                 <b>Grid Zone:</b> grid_-7.75_-61.50<br>                 <b>Zone Priority:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority (27.5)</span>             </div>             </div>`)[0];
+                popup_a18577f7c6fcde0c0cec71b5f6cbd156.setContent(html_e2a79aa5cf529867bb90b5569c92808c);
+            
+        
+
+        circle_marker_e133049802ca95926f581c9f99af219b.bindPopup(popup_a18577f7c6fcde0c0cec71b5f6cbd156)
+        ;
+
+        
+    
+    
+            circle_marker_e133049802ca95926f581c9f99af219b.bindTooltip(
+                `<div>
+                     Observation: 2026-12-26 17:43 UTC | FRP: 11.1 MW
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_73ab7c8585bec2caa1da0bd416fba099 = L.circleMarker(
+                [-7.57719, -61.30959],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_057b24ebff0fd985dca85e093bb2a6ac);
+        
+    
+        var popup_5457e0f9f5e84c232b337da6c9c69dd1 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_b0ffbfb2861b97be7c7040296b0df553 = $(`<div id="html_b0ffbfb2861b97be7c7040296b0df553" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 11px; width: 220px;">                 <b style="color: #274E3C; font-size: 12px;">Active-Fire Detection</b><br>                 <b>Observation:</b> 2026-12-26 17:43 UTC<br>                 <b>Coordinates:</b> -7.5772, -61.3096<br>                 <b>Confidence:</b> l<br>                 <b>FRP:</b> 10.4 MW<br>                 <b>Sensor:</b> N21 (VIIRS)<br>                 <hr style="margin: 4px 0; border: 0; border-top: 1px solid #ccc;">                 <b>Grid Zone:</b> grid_-7.75_-61.50<br>                 <b>Zone Priority:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority (27.5)</span>             </div>             </div>`)[0];
+                popup_5457e0f9f5e84c232b337da6c9c69dd1.setContent(html_b0ffbfb2861b97be7c7040296b0df553);
+            
+        
+
+        circle_marker_73ab7c8585bec2caa1da0bd416fba099.bindPopup(popup_5457e0f9f5e84c232b337da6c9c69dd1)
+        ;
+
+        
+    
+    
+            circle_marker_73ab7c8585bec2caa1da0bd416fba099.bindTooltip(
+                `<div>
+                     Observation: 2026-12-26 17:43 UTC | FRP: 10.4 MW
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b1c9e2aad8e14b989427ace81b4431fa = L.circleMarker(
+                [-7.54802, -61.5088],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_057b24ebff0fd985dca85e093bb2a6ac);
+        
+    
+        var popup_9fe64d466e9d6bebd68f73b27191b64f = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_380bc1aef655e99400ca1d71e7976423 = $(`<div id="html_380bc1aef655e99400ca1d71e7976423" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 11px; width: 220px;">                 <b style="color: #274E3C; font-size: 12px;">Active-Fire Detection</b><br>                 <b>Observation:</b> 2026-12-26 17:43 UTC<br>                 <b>Coordinates:</b> -7.5480, -61.5088<br>                 <b>Confidence:</b> n<br>                 <b>FRP:</b> 1.7 MW<br>                 <b>Sensor:</b> N21 (VIIRS)<br>                 <hr style="margin: 4px 0; border: 0; border-top: 1px solid #ccc;">                 <b>Grid Zone:</b> grid_-7.75_-61.75<br>                 <b>Zone Priority:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority (25.2)</span>             </div>             </div>`)[0];
+                popup_9fe64d466e9d6bebd68f73b27191b64f.setContent(html_380bc1aef655e99400ca1d71e7976423);
+            
+        
+
+        circle_marker_b1c9e2aad8e14b989427ace81b4431fa.bindPopup(popup_9fe64d466e9d6bebd68f73b27191b64f)
+        ;
+
+        
+    
+    
+            circle_marker_b1c9e2aad8e14b989427ace81b4431fa.bindTooltip(
+                `<div>
+                     Observation: 2026-12-26 17:43 UTC | FRP: 1.7 MW
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3fe5048c0ccb45d269d128f96cb7a3f1 = L.circleMarker(
+                [-7.54465, -61.50933],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_057b24ebff0fd985dca85e093bb2a6ac);
+        
+    
+        var popup_1100e2f3bf02e0dd6b26338e18789575 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_1649be3327b278773c10d675690952ca = $(`<div id="html_1649be3327b278773c10d675690952ca" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 11px; width: 220px;">                 <b style="color: #274E3C; font-size: 12px;">Active-Fire Detection</b><br>                 <b>Observation:</b> 2026-12-26 17:43 UTC<br>                 <b>Coordinates:</b> -7.5446, -61.5093<br>                 <b>Confidence:</b> n<br>                 <b>FRP:</b> 2.5 MW<br>                 <b>Sensor:</b> N21 (VIIRS)<br>                 <hr style="margin: 4px 0; border: 0; border-top: 1px solid #ccc;">                 <b>Grid Zone:</b> grid_-7.75_-61.75<br>                 <b>Zone Priority:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority (25.2)</span>             </div>             </div>`)[0];
+                popup_1100e2f3bf02e0dd6b26338e18789575.setContent(html_1649be3327b278773c10d675690952ca);
+            
+        
+
+        circle_marker_3fe5048c0ccb45d269d128f96cb7a3f1.bindPopup(popup_1100e2f3bf02e0dd6b26338e18789575)
+        ;
+
+        
+    
+    
+            circle_marker_3fe5048c0ccb45d269d128f96cb7a3f1.bindTooltip(
+                `<div>
+                     Observation: 2026-12-26 17:43 UTC | FRP: 2.5 MW
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_96fc69020454a8ada151cf61ed826096 = L.circleMarker(
+                [-6.9893, -59.31275],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_057b24ebff0fd985dca85e093bb2a6ac);
+        
+    
+        var popup_f92a2cc91e3ba35b451f766ad9853bee = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_6ce0a32aaba435dc4434290692c07e72 = $(`<div id="html_6ce0a32aaba435dc4434290692c07e72" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 11px; width: 220px;">                 <b style="color: #274E3C; font-size: 12px;">Active-Fire Detection</b><br>                 <b>Observation:</b> 2026-12-26 17:43 UTC<br>                 <b>Coordinates:</b> -6.9893, -59.3128<br>                 <b>Confidence:</b> n<br>                 <b>FRP:</b> 6.7 MW<br>                 <b>Sensor:</b> N21 (VIIRS)<br>                 <hr style="margin: 4px 0; border: 0; border-top: 1px solid #ccc;">                 <b>Grid Zone:</b> grid_-7.00_-59.50<br>                 <b>Zone Priority:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority (10.3)</span>             </div>             </div>`)[0];
+                popup_f92a2cc91e3ba35b451f766ad9853bee.setContent(html_6ce0a32aaba435dc4434290692c07e72);
+            
+        
+
+        circle_marker_96fc69020454a8ada151cf61ed826096.bindPopup(popup_f92a2cc91e3ba35b451f766ad9853bee)
+        ;
+
+        
+    
+    
+            circle_marker_96fc69020454a8ada151cf61ed826096.bindTooltip(
+                `<div>
+                     Observation: 2026-12-26 17:43 UTC | FRP: 6.7 MW
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b524596746b5b81344630d1a638e20fc = L.circleMarker(
+                [-9.88906, -58.26904],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_057b24ebff0fd985dca85e093bb2a6ac);
+        
+    
+        var popup_00a10c6f0d72a8bd8bb37214278582a0 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_80e77efa903dcb8dac187f47bf110b2f = $(`<div id="html_80e77efa903dcb8dac187f47bf110b2f" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 11px; width: 220px;">                 <b style="color: #274E3C; font-size: 12px;">Active-Fire Detection</b><br>                 <b>Observation:</b> 2026-12-26 17:41 UTC<br>                 <b>Coordinates:</b> -9.8891, -58.2690<br>                 <b>Confidence:</b> n<br>                 <b>FRP:</b> 16.1 MW<br>                 <b>Sensor:</b> N21 (VIIRS)<br>                 <hr style="margin: 4px 0; border: 0; border-top: 1px solid #ccc;">                 <b>Grid Zone:</b> grid_-10.00_-58.50<br>                 <b>Zone Priority:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority (17.2)</span>             </div>             </div>`)[0];
+                popup_00a10c6f0d72a8bd8bb37214278582a0.setContent(html_80e77efa903dcb8dac187f47bf110b2f);
+            
+        
+
+        circle_marker_b524596746b5b81344630d1a638e20fc.bindPopup(popup_00a10c6f0d72a8bd8bb37214278582a0)
+        ;
+
+        
+    
+    
+            circle_marker_b524596746b5b81344630d1a638e20fc.bindTooltip(
+                `<div>
+                     Observation: 2026-12-26 17:41 UTC | FRP: 16.1 MW
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e71304471baca782981dcd2b077eafef = L.circleMarker(
+                [-9.30537, -60.33772],
+                {"bubblingMouseEvents": true, "color": "#B8473F", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B8473F", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_057b24ebff0fd985dca85e093bb2a6ac);
+        
+    
+        var popup_195c0771c59a198d857c5bcf75e162c4 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_dfb673405108b96a0c75da66800c88b8 = $(`<div id="html_dfb673405108b96a0c75da66800c88b8" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 11px; width: 220px;">                 <b style="color: #274E3C; font-size: 12px;">Active-Fire Detection</b><br>                 <b>Observation:</b> 2026-12-26 17:41 UTC<br>                 <b>Coordinates:</b> -9.3054, -60.3377<br>                 <b>Confidence:</b> n<br>                 <b>FRP:</b> 6.4 MW<br>                 <b>Sensor:</b> N21 (VIIRS)<br>                 <hr style="margin: 4px 0; border: 0; border-top: 1px solid #ccc;">                 <b>Grid Zone:</b> grid_-9.50_-60.50<br>                 <b>Zone Priority:</b> <span style="color: #B8473F; font-weight: bold;">High Priority (84.9)</span>             </div>             </div>`)[0];
+                popup_195c0771c59a198d857c5bcf75e162c4.setContent(html_dfb673405108b96a0c75da66800c88b8);
+            
+        
+
+        circle_marker_e71304471baca782981dcd2b077eafef.bindPopup(popup_195c0771c59a198d857c5bcf75e162c4)
+        ;
+
+        
+    
+    
+            circle_marker_e71304471baca782981dcd2b077eafef.bindTooltip(
+                `<div>
+                     Observation: 2026-12-26 17:41 UTC | FRP: 6.4 MW
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1b7f8b7392a8bc04ed575c0683a61032 = L.circleMarker(
+                [-9.30475, -60.33385],
+                {"bubblingMouseEvents": true, "color": "#B8473F", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B8473F", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_057b24ebff0fd985dca85e093bb2a6ac);
+        
+    
+        var popup_7afafe2e9c160e0079fbe603a795672a = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_a93a2cd50b44277bd7347484a779b90e = $(`<div id="html_a93a2cd50b44277bd7347484a779b90e" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 11px; width: 220px;">                 <b style="color: #274E3C; font-size: 12px;">Active-Fire Detection</b><br>                 <b>Observation:</b> 2026-12-26 17:41 UTC<br>                 <b>Coordinates:</b> -9.3048, -60.3338<br>                 <b>Confidence:</b> n<br>                 <b>FRP:</b> 6.9 MW<br>                 <b>Sensor:</b> N21 (VIIRS)<br>                 <hr style="margin: 4px 0; border: 0; border-top: 1px solid #ccc;">                 <b>Grid Zone:</b> grid_-9.50_-60.50<br>                 <b>Zone Priority:</b> <span style="color: #B8473F; font-weight: bold;">High Priority (84.9)</span>             </div>             </div>`)[0];
+                popup_7afafe2e9c160e0079fbe603a795672a.setContent(html_a93a2cd50b44277bd7347484a779b90e);
+            
+        
+
+        circle_marker_1b7f8b7392a8bc04ed575c0683a61032.bindPopup(popup_7afafe2e9c160e0079fbe603a795672a)
+        ;
+
+        
+    
+    
+            circle_marker_1b7f8b7392a8bc04ed575c0683a61032.bindTooltip(
+                `<div>
+                     Observation: 2026-12-26 17:41 UTC | FRP: 6.9 MW
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2fc1a79b12eab1d92dc25f6f24d470cf = L.circleMarker(
+                [-9.30129, -60.33442],
+                {"bubblingMouseEvents": true, "color": "#B8473F", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B8473F", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_057b24ebff0fd985dca85e093bb2a6ac);
+        
+    
+        var popup_23f2bee9b56547b0d2a141c42f203b9f = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_316afbcc7ecc740d012c4aac8f41ae84 = $(`<div id="html_316afbcc7ecc740d012c4aac8f41ae84" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 11px; width: 220px;">                 <b style="color: #274E3C; font-size: 12px;">Active-Fire Detection</b><br>                 <b>Observation:</b> 2026-12-26 17:41 UTC<br>                 <b>Coordinates:</b> -9.3013, -60.3344<br>                 <b>Confidence:</b> n<br>                 <b>FRP:</b> 6.9 MW<br>                 <b>Sensor:</b> N21 (VIIRS)<br>                 <hr style="margin: 4px 0; border: 0; border-top: 1px solid #ccc;">                 <b>Grid Zone:</b> grid_-9.50_-60.50<br>                 <b>Zone Priority:</b> <span style="color: #B8473F; font-weight: bold;">High Priority (84.9)</span>             </div>             </div>`)[0];
+                popup_23f2bee9b56547b0d2a141c42f203b9f.setContent(html_316afbcc7ecc740d012c4aac8f41ae84);
+            
+        
+
+        circle_marker_2fc1a79b12eab1d92dc25f6f24d470cf.bindPopup(popup_23f2bee9b56547b0d2a141c42f203b9f)
+        ;
+
+        
+    
+    
+            circle_marker_2fc1a79b12eab1d92dc25f6f24d470cf.bindTooltip(
+                `<div>
+                     Observation: 2026-12-26 17:41 UTC | FRP: 6.9 MW
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bd8bc3c5a0401606fee6c6beadf41508 = L.circleMarker(
+                [-9.2941, -60.42205],
+                {"bubblingMouseEvents": true, "color": "#B8473F", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B8473F", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_057b24ebff0fd985dca85e093bb2a6ac);
+        
+    
+        var popup_c0c06fb63083a30fa520f7b309d04d53 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_57b454abac61f359ab4fa1e9b52cc8b8 = $(`<div id="html_57b454abac61f359ab4fa1e9b52cc8b8" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 11px; width: 220px;">                 <b style="color: #274E3C; font-size: 12px;">Active-Fire Detection</b><br>                 <b>Observation:</b> 2026-12-26 17:41 UTC<br>                 <b>Coordinates:</b> -9.2941, -60.4220<br>                 <b>Confidence:</b> n<br>                 <b>FRP:</b> 12.1 MW<br>                 <b>Sensor:</b> N21 (VIIRS)<br>                 <hr style="margin: 4px 0; border: 0; border-top: 1px solid #ccc;">                 <b>Grid Zone:</b> grid_-9.50_-60.50<br>                 <b>Zone Priority:</b> <span style="color: #B8473F; font-weight: bold;">High Priority (84.9)</span>             </div>             </div>`)[0];
+                popup_c0c06fb63083a30fa520f7b309d04d53.setContent(html_57b454abac61f359ab4fa1e9b52cc8b8);
+            
+        
+
+        circle_marker_bd8bc3c5a0401606fee6c6beadf41508.bindPopup(popup_c0c06fb63083a30fa520f7b309d04d53)
+        ;
+
+        
+    
+    
+            circle_marker_bd8bc3c5a0401606fee6c6beadf41508.bindTooltip(
+                `<div>
+                     Observation: 2026-12-26 17:41 UTC | FRP: 12.1 MW
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0c1fa53a215a55b23c42a030d8330810 = L.circleMarker(
+                [-9.29348, -60.41824],
+                {"bubblingMouseEvents": true, "color": "#B8473F", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#B8473F", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_057b24ebff0fd985dca85e093bb2a6ac);
+        
+    
+        var popup_432c40d05f8a7b060bcdb9341d7e9c38 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_d15cfb8a95b861912925538f19ff5885 = $(`<div id="html_d15cfb8a95b861912925538f19ff5885" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 11px; width: 220px;">                 <b style="color: #274E3C; font-size: 12px;">Active-Fire Detection</b><br>                 <b>Observation:</b> 2026-12-26 17:41 UTC<br>                 <b>Coordinates:</b> -9.2935, -60.4182<br>                 <b>Confidence:</b> n<br>                 <b>FRP:</b> 12.1 MW<br>                 <b>Sensor:</b> N21 (VIIRS)<br>                 <hr style="margin: 4px 0; border: 0; border-top: 1px solid #ccc;">                 <b>Grid Zone:</b> grid_-9.50_-60.50<br>                 <b>Zone Priority:</b> <span style="color: #B8473F; font-weight: bold;">High Priority (84.9)</span>             </div>             </div>`)[0];
+                popup_432c40d05f8a7b060bcdb9341d7e9c38.setContent(html_d15cfb8a95b861912925538f19ff5885);
+            
+        
+
+        circle_marker_0c1fa53a215a55b23c42a030d8330810.bindPopup(popup_432c40d05f8a7b060bcdb9341d7e9c38)
+        ;
+
+        
+    
+    
+            circle_marker_0c1fa53a215a55b23c42a030d8330810.bindTooltip(
+                `<div>
+                     Observation: 2026-12-26 17:41 UTC | FRP: 12.1 MW
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_537b4d31f6ae885801fa9be71e0613e5 = L.circleMarker(
+                [-9.11917, -59.41488],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_057b24ebff0fd985dca85e093bb2a6ac);
+        
+    
+        var popup_fb6fbd2d90df6de49c6fe933d0a15551 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_6520acdab8d8443ce637bafc0dad54f0 = $(`<div id="html_6520acdab8d8443ce637bafc0dad54f0" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 11px; width: 220px;">                 <b style="color: #274E3C; font-size: 12px;">Active-Fire Detection</b><br>                 <b>Observation:</b> 2026-12-26 17:41 UTC<br>                 <b>Coordinates:</b> -9.1192, -59.4149<br>                 <b>Confidence:</b> n<br>                 <b>FRP:</b> 14.3 MW<br>                 <b>Sensor:</b> N21 (VIIRS)<br>                 <hr style="margin: 4px 0; border: 0; border-top: 1px solid #ccc;">                 <b>Grid Zone:</b> grid_-9.25_-59.50<br>                 <b>Zone Priority:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority (33.5)</span>             </div>             </div>`)[0];
+                popup_fb6fbd2d90df6de49c6fe933d0a15551.setContent(html_6520acdab8d8443ce637bafc0dad54f0);
+            
+        
+
+        circle_marker_537b4d31f6ae885801fa9be71e0613e5.bindPopup(popup_fb6fbd2d90df6de49c6fe933d0a15551)
+        ;
+
+        
+    
+    
+            circle_marker_537b4d31f6ae885801fa9be71e0613e5.bindTooltip(
+                `<div>
+                     Observation: 2026-12-26 17:41 UTC | FRP: 14.3 MW
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_11c658033f35928ca8de5e6e6622b422 = L.circleMarker(
+                [-9.11789, -59.41413],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_057b24ebff0fd985dca85e093bb2a6ac);
+        
+    
+        var popup_58141fc01b9c4e2e7bd87d3cdff0d57e = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_320bfc1aa78cf523a9a57f36034ac3eb = $(`<div id="html_320bfc1aa78cf523a9a57f36034ac3eb" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 11px; width: 220px;">                 <b style="color: #274E3C; font-size: 12px;">Active-Fire Detection</b><br>                 <b>Observation:</b> 2026-12-26 17:41 UTC<br>                 <b>Coordinates:</b> -9.1179, -59.4141<br>                 <b>Confidence:</b> n<br>                 <b>FRP:</b> 12.6 MW<br>                 <b>Sensor:</b> N21 (VIIRS)<br>                 <hr style="margin: 4px 0; border: 0; border-top: 1px solid #ccc;">                 <b>Grid Zone:</b> grid_-9.25_-59.50<br>                 <b>Zone Priority:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority (33.5)</span>             </div>             </div>`)[0];
+                popup_58141fc01b9c4e2e7bd87d3cdff0d57e.setContent(html_320bfc1aa78cf523a9a57f36034ac3eb);
+            
+        
+
+        circle_marker_11c658033f35928ca8de5e6e6622b422.bindPopup(popup_58141fc01b9c4e2e7bd87d3cdff0d57e)
+        ;
+
+        
+    
+    
+            circle_marker_11c658033f35928ca8de5e6e6622b422.bindTooltip(
+                `<div>
+                     Observation: 2026-12-26 17:41 UTC | FRP: 12.6 MW
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7c741b9efc0023409fe134f158edbd81 = L.circleMarker(
+                [-9.37962, -61.48836],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_057b24ebff0fd985dca85e093bb2a6ac);
+        
+    
+        var popup_987e9dc6575391f8eeb68e87ceae7b25 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_c8bf8fd43ea183a90ad3d2090140ffca = $(`<div id="html_c8bf8fd43ea183a90ad3d2090140ffca" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 11px; width: 220px;">                 <b style="color: #274E3C; font-size: 12px;">Active-Fire Detection</b><br>                 <b>Observation:</b> 2026-12-25 18:00 UTC<br>                 <b>Coordinates:</b> -9.3796, -61.4884<br>                 <b>Confidence:</b> n<br>                 <b>FRP:</b> 7.2 MW<br>                 <b>Sensor:</b> N21 (VIIRS)<br>                 <hr style="margin: 4px 0; border: 0; border-top: 1px solid #ccc;">                 <b>Grid Zone:</b> grid_-9.50_-61.50<br>                 <b>Zone Priority:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority (10.7)</span>             </div>             </div>`)[0];
+                popup_987e9dc6575391f8eeb68e87ceae7b25.setContent(html_c8bf8fd43ea183a90ad3d2090140ffca);
+            
+        
+
+        circle_marker_7c741b9efc0023409fe134f158edbd81.bindPopup(popup_987e9dc6575391f8eeb68e87ceae7b25)
+        ;
+
+        
+    
+    
+            circle_marker_7c741b9efc0023409fe134f158edbd81.bindTooltip(
+                `<div>
+                     Observation: 2026-12-25 18:00 UTC | FRP: 7.2 MW
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0e2fc118ae483d3de3035e0b45003e74 = L.circleMarker(
+                [-9.12461, -58.9291],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_057b24ebff0fd985dca85e093bb2a6ac);
+        
+    
+        var popup_bc01736ee839048e8407bdd9a48c8338 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_5cc64bd19d7e986bbc002d7843de671a = $(`<div id="html_5cc64bd19d7e986bbc002d7843de671a" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 11px; width: 220px;">                 <b style="color: #274E3C; font-size: 12px;">Active-Fire Detection</b><br>                 <b>Observation:</b> 2026-12-25 18:00 UTC<br>                 <b>Coordinates:</b> -9.1246, -58.9291<br>                 <b>Confidence:</b> n<br>                 <b>FRP:</b> 4.1 MW<br>                 <b>Sensor:</b> N21 (VIIRS)<br>                 <hr style="margin: 4px 0; border: 0; border-top: 1px solid #ccc;">                 <b>Grid Zone:</b> grid_-9.25_-59.00<br>                 <b>Zone Priority:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority (8.4)</span>             </div>             </div>`)[0];
+                popup_bc01736ee839048e8407bdd9a48c8338.setContent(html_5cc64bd19d7e986bbc002d7843de671a);
+            
+        
+
+        circle_marker_0e2fc118ae483d3de3035e0b45003e74.bindPopup(popup_bc01736ee839048e8407bdd9a48c8338)
+        ;
+
+        
+    
+    
+            circle_marker_0e2fc118ae483d3de3035e0b45003e74.bindTooltip(
+                `<div>
+                     Observation: 2026-12-25 18:00 UTC | FRP: 4.1 MW
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7cd9c9f8b7b35ab6b8773128cd10c626 = L.circleMarker(
+                [-9.51487, -59.77415],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_057b24ebff0fd985dca85e093bb2a6ac);
+        
+    
+        var popup_540ac0751b5c3312741d68f6431fa327 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_5f89bd1d6398ecb40948a52561927c42 = $(`<div id="html_5f89bd1d6398ecb40948a52561927c42" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 11px; width: 220px;">                 <b style="color: #274E3C; font-size: 12px;">Active-Fire Detection</b><br>                 <b>Observation:</b> 2026-12-24 16:37 UTC<br>                 <b>Coordinates:</b> -9.5149, -59.7741<br>                 <b>Confidence:</b> n<br>                 <b>FRP:</b> 7.5 MW<br>                 <b>Sensor:</b> N21 (VIIRS)<br>                 <hr style="margin: 4px 0; border: 0; border-top: 1px solid #ccc;">                 <b>Grid Zone:</b> grid_-9.75_-60.00<br>                 <b>Zone Priority:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority (21.9)</span>             </div>             </div>`)[0];
+                popup_540ac0751b5c3312741d68f6431fa327.setContent(html_5f89bd1d6398ecb40948a52561927c42);
+            
+        
+
+        circle_marker_7cd9c9f8b7b35ab6b8773128cd10c626.bindPopup(popup_540ac0751b5c3312741d68f6431fa327)
+        ;
+
+        
+    
+    
+            circle_marker_7cd9c9f8b7b35ab6b8773128cd10c626.bindTooltip(
+                `<div>
+                     Observation: 2026-12-24 16:37 UTC | FRP: 7.5 MW
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_373947c7408ddab2a5a2ff113e2ec487 = L.circleMarker(
+                [-9.51308, -59.77804],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_057b24ebff0fd985dca85e093bb2a6ac);
+        
+    
+        var popup_089fd241f9d2da10e4a559fac27dc9ce = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_70646f51bcb3e266f555d68e910841d4 = $(`<div id="html_70646f51bcb3e266f555d68e910841d4" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 11px; width: 220px;">                 <b style="color: #274E3C; font-size: 12px;">Active-Fire Detection</b><br>                 <b>Observation:</b> 2026-12-24 16:37 UTC<br>                 <b>Coordinates:</b> -9.5131, -59.7780<br>                 <b>Confidence:</b> n<br>                 <b>FRP:</b> 14.8 MW<br>                 <b>Sensor:</b> N21 (VIIRS)<br>                 <hr style="margin: 4px 0; border: 0; border-top: 1px solid #ccc;">                 <b>Grid Zone:</b> grid_-9.75_-60.00<br>                 <b>Zone Priority:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority (21.9)</span>             </div>             </div>`)[0];
+                popup_089fd241f9d2da10e4a559fac27dc9ce.setContent(html_70646f51bcb3e266f555d68e910841d4);
+            
+        
+
+        circle_marker_373947c7408ddab2a5a2ff113e2ec487.bindPopup(popup_089fd241f9d2da10e4a559fac27dc9ce)
+        ;
+
+        
+    
+    
+            circle_marker_373947c7408ddab2a5a2ff113e2ec487.bindTooltip(
+                `<div>
+                     Observation: 2026-12-24 16:37 UTC | FRP: 14.8 MW
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d112e8e487fb7bd84fb1577c30fad828 = L.circleMarker(
+                [-6.36161, -58.15842],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_057b24ebff0fd985dca85e093bb2a6ac);
+        
+    
+        var popup_4f8f6dfe5450bbd3a24e8708617c1ab0 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_7a5050624a9729af8b30250c1ef55772 = $(`<div id="html_7a5050624a9729af8b30250c1ef55772" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 11px; width: 220px;">                 <b style="color: #274E3C; font-size: 12px;">Active-Fire Detection</b><br>                 <b>Observation:</b> 2026-12-23 16:58 UTC<br>                 <b>Coordinates:</b> -6.3616, -58.1584<br>                 <b>Confidence:</b> n<br>                 <b>FRP:</b> 10.9 MW<br>                 <b>Sensor:</b> N21 (VIIRS)<br>                 <hr style="margin: 4px 0; border: 0; border-top: 1px solid #ccc;">                 <b>Grid Zone:</b> grid_-6.50_-58.25<br>                 <b>Zone Priority:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority (8.4)</span>             </div>             </div>`)[0];
+                popup_4f8f6dfe5450bbd3a24e8708617c1ab0.setContent(html_7a5050624a9729af8b30250c1ef55772);
+            
+        
+
+        circle_marker_d112e8e487fb7bd84fb1577c30fad828.bindPopup(popup_4f8f6dfe5450bbd3a24e8708617c1ab0)
+        ;
+
+        
+    
+    
+            circle_marker_d112e8e487fb7bd84fb1577c30fad828.bindTooltip(
+                `<div>
+                     Observation: 2026-12-23 16:58 UTC | FRP: 10.9 MW
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3929e07de8cc1eaddaa44c852a3afb3c = L.circleMarker(
+                [-9.46441, -59.04877],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_057b24ebff0fd985dca85e093bb2a6ac);
+        
+    
+        var popup_d044166fdc82428f5d77fff05f8bc1f1 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_dec83a274dc1b6fa995bafd45ef9829c = $(`<div id="html_dec83a274dc1b6fa995bafd45ef9829c" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 11px; width: 220px;">                 <b style="color: #274E3C; font-size: 12px;">Active-Fire Detection</b><br>                 <b>Observation:</b> 2026-12-23 16:56 UTC<br>                 <b>Coordinates:</b> -9.4644, -59.0488<br>                 <b>Confidence:</b> n<br>                 <b>FRP:</b> 4.8 MW<br>                 <b>Sensor:</b> N21 (VIIRS)<br>                 <hr style="margin: 4px 0; border: 0; border-top: 1px solid #ccc;">                 <b>Grid Zone:</b> grid_-9.50_-59.25<br>                 <b>Zone Priority:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority (21.2)</span>             </div>             </div>`)[0];
+                popup_d044166fdc82428f5d77fff05f8bc1f1.setContent(html_dec83a274dc1b6fa995bafd45ef9829c);
+            
+        
+
+        circle_marker_3929e07de8cc1eaddaa44c852a3afb3c.bindPopup(popup_d044166fdc82428f5d77fff05f8bc1f1)
+        ;
+
+        
+    
+    
+            circle_marker_3929e07de8cc1eaddaa44c852a3afb3c.bindTooltip(
+                `<div>
+                     Observation: 2026-12-23 16:56 UTC | FRP: 4.8 MW
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_387dad0cc0339f14b59dfa6e3ce7f500 = L.circleMarker(
+                [-9.42487, -59.00686],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_057b24ebff0fd985dca85e093bb2a6ac);
+        
+    
+        var popup_2f5a8a4a4985045a8b1537c81adf386d = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_c19b18bf737e018144b1b589c63477af = $(`<div id="html_c19b18bf737e018144b1b589c63477af" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 11px; width: 220px;">                 <b style="color: #274E3C; font-size: 12px;">Active-Fire Detection</b><br>                 <b>Observation:</b> 2026-12-23 16:56 UTC<br>                 <b>Coordinates:</b> -9.4249, -59.0069<br>                 <b>Confidence:</b> n<br>                 <b>FRP:</b> 15.7 MW<br>                 <b>Sensor:</b> N21 (VIIRS)<br>                 <hr style="margin: 4px 0; border: 0; border-top: 1px solid #ccc;">                 <b>Grid Zone:</b> grid_-9.50_-59.25<br>                 <b>Zone Priority:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority (21.2)</span>             </div>             </div>`)[0];
+                popup_2f5a8a4a4985045a8b1537c81adf386d.setContent(html_c19b18bf737e018144b1b589c63477af);
+            
+        
+
+        circle_marker_387dad0cc0339f14b59dfa6e3ce7f500.bindPopup(popup_2f5a8a4a4985045a8b1537c81adf386d)
+        ;
+
+        
+    
+    
+            circle_marker_387dad0cc0339f14b59dfa6e3ce7f500.bindTooltip(
+                `<div>
+                     Observation: 2026-12-23 16:56 UTC | FRP: 15.7 MW
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6da3468cc0feba5cbad249baae69913d = L.circleMarker(
+                [-9.30879, -59.63291],
+                {"bubblingMouseEvents": true, "color": "#5C8A69", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#5C8A69", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4.5, "stroke": true, "weight": 1}
+            ).addTo(feature_group_057b24ebff0fd985dca85e093bb2a6ac);
+        
+    
+        var popup_4ccf6c456865114147dc06872c4f4030 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_b716b1404744b512619a0c12582a2b3c = $(`<div id="html_b716b1404744b512619a0c12582a2b3c" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial, sans-serif; font-size: 11px; width: 220px;">                 <b style="color: #274E3C; font-size: 12px;">Active-Fire Detection</b><br>                 <b>Observation:</b> 2026-12-23 16:56 UTC<br>                 <b>Coordinates:</b> -9.3088, -59.6329<br>                 <b>Confidence:</b> n<br>                 <b>FRP:</b> 29.4 MW<br>                 <b>Sensor:</b> N21 (VIIRS)<br>                 <hr style="margin: 4px 0; border: 0; border-top: 1px solid #ccc;">                 <b>Grid Zone:</b> grid_-9.50_-59.75<br>                 <b>Zone Priority:</b> <span style="color: #5C8A69; font-weight: bold;">Low Priority (22.0)</span>             </div>             </div>`)[0];
+                popup_4ccf6c456865114147dc06872c4f4030.setContent(html_b716b1404744b512619a0c12582a2b3c);
+            
+        
+
+        circle_marker_6da3468cc0feba5cbad249baae69913d.bindPopup(popup_4ccf6c456865114147dc06872c4f4030)
+        ;
+
+        
+    
+    
+            circle_marker_6da3468cc0feba5cbad249baae69913d.bindTooltip(
+                `<div>
+                     Observation: 2026-12-23 16:56 UTC | FRP: 29.4 MW
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_057b24ebff0fd985dca85e093bb2a6ac.addTo(map_b0fcc3754fbe3c4e47c0b34ab0609bbb);
+        
+    
+            var layer_control_c1b2f2c053eb371a57b720b2f6d0a4a8_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_ebf4f6c5b39570eed500617b7035b9c3,
+                },
+                overlays :  {
+                    "Hotspot Priority Grid Cells (0.25\u00b0)" : feature_group_9c4e4bdcc233e243d782ae02aff059f5,
+                    "NASA FIRMS Active-Fire Detections" : feature_group_057b24ebff0fd985dca85e093bb2a6ac,
+                },
+            };
+            let layer_control_c1b2f2c053eb371a57b720b2f6d0a4a8 = L.control.layers(
+                layer_control_c1b2f2c053eb371a57b720b2f6d0a4a8_layers.base_layers,
+                layer_control_c1b2f2c053eb371a57b720b2f6d0a4a8_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_b0fcc3754fbe3c4e47c0b34ab0609bbb);
+
+        
+</script>
+</html>

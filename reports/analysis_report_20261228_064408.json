@@ -1,0 +1,753 @@
+{
+  "title": "ForestSentinel Fire Activity EDA & Priority-Zone Analysis Report",
+  "generated_at": "2026-12-28T06:44:08.538667+00:00",
+  "scope": "Part 2: Fire Activity Exploratory Data Analysis & Explainable Priority-Zone Classification",
+  "data_source": {
+    "platform": "Supabase (Postgres)",
+    "collection": "fire_detections",
+    "project_id": "advspndbkxswkloufnbu"
+  },
+  "eda_results": {
+    "overview": {
+      "total_records": 23,
+      "earliest_detection_datetime": "2026-12-23T16:56:00+00:00",
+      "latest_detection_datetime": "2026-12-26T17:43:00+00:00",
+      "unique_detection_dates_count": 4,
+      "unique_detection_dates": [
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26"
+      ],
+      "unique_satellites_count": 1,
+      "satellites": [
+        "N21"
+      ],
+      "unique_instruments_count": 1,
+      "instruments": [
+        "VIIRS"
+      ],
+      "day_detections": 23,
+      "night_detections": 0,
+      "records_with_frp_count": 23,
+      "records_with_frp_percentage": 100.0,
+      "confidence_counts": {
+        "n": 21,
+        "l": 2
+      }
+    },
+    "temporal": {
+      "daily_detections": {
+        "2026-12-23": 4,
+        "2026-12-24": 2,
+        "2026-12-25": 2,
+        "2026-12-26": 15
+      },
+      "hourly_detections": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "16": 6,
+        "17": 15,
+        "18": 2,
+        "19": 0,
+        "20": 0,
+        "21": 0,
+        "22": 0,
+        "23": 0
+      },
+      "day_night_distribution": {
+        "D": 23
+      },
+      "hourly_by_daynight": {
+        "D": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0,
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "13": 0,
+          "14": 0,
+          "15": 0,
+          "16": 6,
+          "17": 15,
+          "18": 2,
+          "19": 0,
+          "20": 0,
+          "21": 0,
+          "22": 0,
+          "23": 0
+        }
+      },
+      "trend_summary": "increasing",
+      "trend_explanation": "Average daily detections rose from 3.0 in the early window to 8.5 in the latter window (+183.3%)."
+    },
+    "intensity": {
+      "frp_available": true,
+      "count": 23,
+      "min_frp": 1.71,
+      "max_frp": 29.45,
+      "mean_frp": 10.04,
+      "median_frp": 8.34,
+      "q25_frp": 6.79,
+      "q75_frp": 12.32,
+      "std_frp": 5.86,
+      "top_10_detections": [
+        {
+          "detection_key": "fe7f4d825b97f775138812b31adaf4396d41938e4d859521095061ea5e530bc4",
+          "latitude": -9.3088,
+          "longitude": -59.6329,
+          "acq_datetime": "2026-12-23T16:56:00+00:00",
+          "frp": 29.45,
+          "confidence": "n",
+          "satellite": "N21"
+        },
+        {
+          "detection_key": "5fcfe4fd30adc5c0b5481485d1b7b96b8895be99a29e67e4ae9c40165847885c",
+          "latitude": -9.8891,
+          "longitude": -58.269,
+          "acq_datetime": "2026-12-26T17:41:00+00:00",
+          "frp": 16.1,
+          "confidence": "n",
+          "satellite": "N21"
+        },
+        {
+          "detection_key": "6f9cbac42377f22a193b50c1a9219b8146308b6d9f2c36ab2bf9d53247abaedc",
+          "latitude": -9.4249,
+          "longitude": -59.0069,
+          "acq_datetime": "2026-12-23T16:56:00+00:00",
+          "frp": 15.74,
+          "confidence": "n",
+          "satellite": "N21"
+        },
+        {
+          "detection_key": "1fb35267222c399dba3763797ee23bbc4c7ed447c426df3d4da874fd29e05403",
+          "latitude": -9.5131,
+          "longitude": -59.778,
+          "acq_datetime": "2026-12-24T16:37:00+00:00",
+          "frp": 14.82,
+          "confidence": "n",
+          "satellite": "N21"
+        },
+        {
+          "detection_key": "5c60b34a4dccf7d6136b5f655d1c17e17e085f4f3a9d2d02a73189f91f2483c2",
+          "latitude": -9.1192,
+          "longitude": -59.4149,
+          "acq_datetime": "2026-12-26T17:41:00+00:00",
+          "frp": 14.34,
+          "confidence": "n",
+          "satellite": "N21"
+        },
+        {
+          "detection_key": "1c78dc0a7140827cb49e8db9a9843196f8d238737d7891ce84bff3a9ad9429cf",
+          "latitude": -9.1179,
+          "longitude": -59.4141,
+          "acq_datetime": "2026-12-26T17:41:00+00:00",
+          "frp": 12.58,
+          "confidence": "n",
+          "satellite": "N21"
+        },
+        {
+          "detection_key": "9c10fe1d17c2c484ee9c45b62bd0496d54d670442eb8141f3b0b101e293bdee0",
+          "latitude": -9.2941,
+          "longitude": -60.422,
+          "acq_datetime": "2026-12-26T17:41:00+00:00",
+          "frp": 12.07,
+          "confidence": "n",
+          "satellite": "N21"
+        },
+        {
+          "detection_key": "1e1641c05aa7598537db7d5be31fcd332c832866668fa94228120f1ded99ed50",
+          "latitude": -9.2935,
+          "longitude": -60.4182,
+          "acq_datetime": "2026-12-26T17:41:00+00:00",
+          "frp": 12.07,
+          "confidence": "n",
+          "satellite": "N21"
+        },
+        {
+          "detection_key": "8de3e8ff7144c8cc33380378e3525067f38a96751d4ebbe3dd403b9ee34aaf72",
+          "latitude": -7.5817,
+          "longitude": -61.3164,
+          "acq_datetime": "2026-12-26T17:43:00+00:00",
+          "frp": 11.05,
+          "confidence": "l",
+          "satellite": "N21"
+        },
+        {
+          "detection_key": "9edb627c33270fc3de46be39e9968115f07826ffae67cb7d84027535cd0f03e5",
+          "latitude": -6.3616,
+          "longitude": -58.1584,
+          "acq_datetime": "2026-12-23T16:58:00+00:00",
+          "frp": 10.88,
+          "confidence": "n",
+          "satellite": "N21"
+        }
+      ],
+      "frp_by_date": {
+        "2026-12-23": {
+          "mean": 15.22,
+          "median": 13.31,
+          "count": 4,
+          "max": 29.45
+        },
+        "2026-12-24": {
+          "mean": 11.17,
+          "median": 11.17,
+          "count": 2,
+          "max": 14.82
+        },
+        "2026-12-25": {
+          "mean": 5.66,
+          "median": 5.66,
+          "count": 2,
+          "max": 7.23
+        },
+        "2026-12-26": {
+          "mean": 9.1,
+          "median": 8.34,
+          "count": 15,
+          "max": 16.1
+        }
+      },
+      "frp_by_confidence": {
+        "l": {
+          "mean": 10.72,
+          "median": 10.72,
+          "count": 2
+        },
+        "n": {
+          "mean": 9.98,
+          "median": 8.34,
+          "count": 21
+        }
+      },
+      "frp_by_satellite": {
+        "N21": {
+          "mean": 10.04,
+          "median": 8.34,
+          "max": 29.45,
+          "count": 23
+        }
+      }
+    },
+    "sensors": {
+      "confidence_counts": {
+        "n": 21,
+        "l": 2
+      },
+      "confidence_percentages": {
+        "n": 91.3,
+        "l": 8.7
+      },
+      "satellite_counts": {
+        "N21": 23
+      },
+      "instrument_counts": {
+        "VIIRS": 23
+      },
+      "satellite_confidence": {
+        "N21": {
+          "l": 2,
+          "n": 21
+        }
+      },
+      "daynight_confidence": {
+        "D": {
+          "l": 2,
+          "n": 21
+        }
+      }
+    },
+    "distributions": {
+      "frp": {
+        "available": true,
+        "label": "Fire Radiative Power (MW)",
+        "count": 23,
+        "missing": 0,
+        "min": 1.71,
+        "q1": 6.79,
+        "median": 8.34,
+        "mean": 10.04,
+        "q3": 12.32,
+        "max": 29.45,
+        "std": 5.86,
+        "skewness": 1.58,
+        "iqr": 5.54,
+        "lower_fence": -1.52,
+        "upper_fence": 20.63,
+        "outlier_count": 1,
+        "outlier_percentage": 4.35,
+        "outlier_values": [
+          29.45
+        ],
+        "histogram": {
+          "log_scale": true,
+          "edges": [
+            1.71,
+            1.972,
+            2.273,
+            2.621,
+            3.021,
+            3.484,
+            4.016,
+            4.63,
+            5.339,
+            6.155,
+            7.096,
+            8.182,
+            9.433,
+            10.876,
+            12.539,
+            14.456,
+            16.667,
+            19.216,
+            22.155,
+            25.544,
+            29.45
+          ],
+          "counts": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            4,
+            2,
+            2,
+            1,
+            4,
+            2,
+            3,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "bright_ti4": {
+        "available": true,
+        "label": "Brightness Temperature I-4 (K)",
+        "count": 23,
+        "missing": 0,
+        "min": 330.77,
+        "q1": 334.06,
+        "median": 338.07,
+        "mean": 339.37,
+        "q3": 343.69,
+        "max": 353.42,
+        "std": 6.49,
+        "skewness": 0.39,
+        "iqr": 9.63,
+        "lower_fence": 319.61,
+        "upper_fence": 358.15,
+        "outlier_count": 0,
+        "outlier_percentage": 0.0,
+        "outlier_values": [],
+        "histogram": {
+          "log_scale": false,
+          "edges": [
+            330.77,
+            331.902,
+            333.035,
+            334.167,
+            335.3,
+            336.433,
+            337.565,
+            338.697,
+            339.83,
+            340.962,
+            342.095,
+            343.228,
+            344.36,
+            345.493,
+            346.625,
+            347.757,
+            348.89,
+            350.023,
+            351.155,
+            352.288,
+            353.42
+          ],
+          "counts": [
+            4,
+            2,
+            0,
+            0,
+            1,
+            3,
+            2,
+            1,
+            1,
+            1,
+            0,
+            3,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "bright_ti5": {
+        "available": true,
+        "label": "Brightness Temperature I-5 (K)",
+        "count": 23,
+        "missing": 0,
+        "min": 287.69,
+        "q1": 293.64,
+        "median": 296.1,
+        "mean": 296.22,
+        "q3": 298.04,
+        "max": 306.62,
+        "std": 4.45,
+        "skewness": 0.37,
+        "iqr": 4.4,
+        "lower_fence": 287.04,
+        "upper_fence": 304.64,
+        "outlier_count": 2,
+        "outlier_percentage": 8.7,
+        "outlier_values": [
+          306.62,
+          305.37
+        ],
+        "histogram": {
+          "log_scale": false,
+          "edges": [
+            287.69,
+            288.637,
+            289.583,
+            290.529,
+            291.476,
+            292.423,
+            293.369,
+            294.315,
+            295.262,
+            296.209,
+            297.155,
+            298.101,
+            299.048,
+            299.995,
+            300.941,
+            301.887,
+            302.834,
+            303.781,
+            304.727,
+            305.673,
+            306.62
+          ],
+          "counts": [
+            2,
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            1,
+            5,
+            3,
+            1,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      },
+      "frp_by_daynight": {
+        "D": {
+          "mean": 10.04,
+          "median": 8.34,
+          "count": 23,
+          "max": 29.45
+        }
+      },
+      "missing_values": {
+        "latitude": 0,
+        "longitude": 0,
+        "acq_datetime": 0,
+        "frp": 0,
+        "bright_ti4": 0,
+        "bright_ti5": 0,
+        "confidence": 0,
+        "daynight": 0
+      }
+    },
+    "spatial_bounds": {
+      "min_latitude": -9.8891,
+      "max_latitude": -6.3616,
+      "min_longitude": -61.6158,
+      "max_longitude": -58.1584,
+      "center_latitude": -8.6751,
+      "center_longitude": -60.1282
+    },
+    "data_quality_notes": [
+      "1043 older database records fell outside the 5-day study window (from 2026-12-23) and were excluded from this analysis."
+    ]
+  },
+  "eda_questions_summary": [
+    {
+      "question": "Which geographical areas have the highest number of fire detections?",
+      "answer": "Top grid cells by detection count: grid_-9.50_-60.50 (5 detections, score 84.9), grid_-9.25_-59.50 (2 detections, score 33.5), grid_-8.00_-61.75 (2 detections, score 29.8)."
+    },
+    {
+      "question": "Which satellite observations have the highest fire radiative power (FRP)?",
+      "answer": "Highest single observation: 29.45 MW from N21 at (-9.3088, -59.6329) on 2026-12-23T16:56:00+00:00. By satellite: N21: mean 10.04 MW, max 29.45 MW (n=23)."
+    },
+    {
+      "question": "How do detections vary by day/night?",
+      "answer": "Daytime ('D'): 23 (100.0%); Nighttime ('N'): 0 (0.0%). FRP by pass: D: median 8.34 MW / mean 10.04 MW."
+    },
+    {
+      "question": "What are the daily fire detection trends?",
+      "answer": "Trend: increasing \u2014 Average daily detections rose from 3.0 in the early window to 8.5 in the latter window (+183.3%). Peak day: 2026-12-26 with 15 detections."
+    }
+  ],
+  "grid_metadata": {
+    "grid_size_degrees": 0.25,
+    "total_populated_cells": 13,
+    "high_priority_count": 1,
+    "medium_priority_count": 0,
+    "low_priority_count": 12,
+    "active_weights": {
+      "frequency": 0.45,
+      "recency": 0.25,
+      "frp": 0.2,
+      "confidence": 0.1
+    },
+    "redistribution_notes": []
+  },
+  "top_hotspot_cells": [
+    {
+      "rank": 1,
+      "grid_id": "grid_-9.50_-60.50",
+      "center_coordinates": "-9.3750, -60.3750",
+      "detection_count": 5,
+      "unique_dates": 1,
+      "mean_frp": 8.87,
+      "max_frp": 12.07,
+      "recent_count": 5,
+      "latest_detection_time": "2026-12-26T17:41:00+00:00",
+      "priority_score": 84.94,
+      "priority_label": "High Priority",
+      "score_explanation": "High Priority (Score: 84.94): Elevated fire activity with 5 total detections, 5 recent observations (last 48h), and average FRP of 8.9 MW."
+    },
+    {
+      "rank": 2,
+      "grid_id": "grid_-9.25_-59.50",
+      "center_coordinates": "-9.1250, -59.3750",
+      "detection_count": 2,
+      "unique_dates": 1,
+      "mean_frp": 13.46,
+      "max_frp": 14.34,
+      "recent_count": 2,
+      "latest_detection_time": "2026-12-26T17:41:00+00:00",
+      "priority_score": 33.55,
+      "priority_label": "Low Priority",
+      "score_explanation": "Low Priority (Score: 33.55): Lower relative detection volume (2 detections) and limited recent activity."
+    },
+    {
+      "rank": 3,
+      "grid_id": "grid_-8.00_-61.75",
+      "center_coordinates": "-7.8750, -61.6250",
+      "detection_count": 2,
+      "unique_dates": 1,
+      "mean_frp": 8.34,
+      "max_frp": 8.34,
+      "recent_count": 2,
+      "latest_detection_time": "2026-12-26T17:43:00+00:00",
+      "priority_score": 29.8,
+      "priority_label": "Low Priority",
+      "score_explanation": "Low Priority (Score: 29.8): Lower relative detection volume (2 detections) and limited recent activity."
+    },
+    {
+      "rank": 4,
+      "grid_id": "grid_-7.75_-61.50",
+      "center_coordinates": "-7.6250, -61.3750",
+      "detection_count": 2,
+      "unique_dates": 1,
+      "mean_frp": 10.72,
+      "max_frp": 11.05,
+      "recent_count": 2,
+      "latest_detection_time": "2026-12-26T17:43:00+00:00",
+      "priority_score": 27.54,
+      "priority_label": "Low Priority",
+      "score_explanation": "Low Priority (Score: 27.54): Lower relative detection volume (2 detections) and limited recent activity."
+    },
+    {
+      "rank": 5,
+      "grid_id": "grid_-7.75_-61.75",
+      "center_coordinates": "-7.6250, -61.6250",
+      "detection_count": 2,
+      "unique_dates": 1,
+      "mean_frp": 2.12,
+      "max_frp": 2.54,
+      "recent_count": 2,
+      "latest_detection_time": "2026-12-26T17:43:00+00:00",
+      "priority_score": 25.25,
+      "priority_label": "Low Priority",
+      "score_explanation": "Low Priority (Score: 25.25): Lower relative detection volume (2 detections) and limited recent activity."
+    },
+    {
+      "rank": 6,
+      "grid_id": "grid_-9.50_-59.75",
+      "center_coordinates": "-9.3750, -59.6250",
+      "detection_count": 1,
+      "unique_dates": 1,
+      "mean_frp": 29.45,
+      "max_frp": 29.45,
+      "recent_count": 0,
+      "latest_detection_time": "2026-12-23T16:56:00+00:00",
+      "priority_score": 22.0,
+      "priority_label": "Low Priority",
+      "score_explanation": "Low Priority (Score: 22.0): Lower relative detection volume (1 detections) and limited recent activity."
+    },
+    {
+      "rank": 7,
+      "grid_id": "grid_-9.75_-60.00",
+      "center_coordinates": "-9.6250, -59.8750",
+      "detection_count": 2,
+      "unique_dates": 1,
+      "mean_frp": 11.17,
+      "max_frp": 14.82,
+      "recent_count": 0,
+      "latest_detection_time": "2026-12-24T16:37:00+00:00",
+      "priority_score": 21.87,
+      "priority_label": "Low Priority",
+      "score_explanation": "Low Priority (Score: 21.87): Lower relative detection volume (2 detections) and limited recent activity."
+    },
+    {
+      "rank": 8,
+      "grid_id": "grid_-9.50_-59.25",
+      "center_coordinates": "-9.3750, -59.1250",
+      "detection_count": 2,
+      "unique_dates": 1,
+      "mean_frp": 10.28,
+      "max_frp": 15.74,
+      "recent_count": 0,
+      "latest_detection_time": "2026-12-23T16:56:00+00:00",
+      "priority_score": 21.22,
+      "priority_label": "Low Priority",
+      "score_explanation": "Low Priority (Score: 21.22): Lower relative detection volume (2 detections) and limited recent activity."
+    },
+    {
+      "rank": 9,
+      "grid_id": "grid_-10.00_-58.50",
+      "center_coordinates": "-9.8750, -58.3750",
+      "detection_count": 1,
+      "unique_dates": 1,
+      "mean_frp": 16.1,
+      "max_frp": 16.1,
+      "recent_count": 1,
+      "latest_detection_time": "2026-12-26T17:41:00+00:00",
+      "priority_score": 17.23,
+      "priority_label": "Low Priority",
+      "score_explanation": "Low Priority (Score: 17.23): Lower relative detection volume (1 detections) and limited recent activity."
+    },
+    {
+      "rank": 10,
+      "grid_id": "grid_-9.50_-61.50",
+      "center_coordinates": "-9.3750, -61.3750",
+      "detection_count": 1,
+      "unique_dates": 1,
+      "mean_frp": 7.23,
+      "max_frp": 7.23,
+      "recent_count": 1,
+      "latest_detection_time": "2026-12-25T18:00:00+00:00",
+      "priority_score": 10.74,
+      "priority_label": "Low Priority",
+      "score_explanation": "Low Priority (Score: 10.74): Lower relative detection volume (1 detections) and limited recent activity."
+    },
+    {
+      "rank": 11,
+      "grid_id": "grid_-7.00_-59.50",
+      "center_coordinates": "-6.8750, -59.3750",
+      "detection_count": 1,
+      "unique_dates": 1,
+      "mean_frp": 6.68,
+      "max_frp": 6.68,
+      "recent_count": 1,
+      "latest_detection_time": "2026-12-26T17:43:00+00:00",
+      "priority_score": 10.33,
+      "priority_label": "Low Priority",
+      "score_explanation": "Low Priority (Score: 10.33): Lower relative detection volume (1 detections) and limited recent activity."
+    },
+    {
+      "rank": 12,
+      "grid_id": "grid_-9.25_-59.00",
+      "center_coordinates": "-9.1250, -58.8750",
+      "detection_count": 1,
+      "unique_dates": 1,
+      "mean_frp": 4.09,
+      "max_frp": 4.09,
+      "recent_count": 1,
+      "latest_detection_time": "2026-12-25T18:00:00+00:00",
+      "priority_score": 8.44,
+      "priority_label": "Low Priority",
+      "score_explanation": "Low Priority (Score: 8.44): Lower relative detection volume (1 detections) and limited recent activity."
+    },
+    {
+      "rank": 13,
+      "grid_id": "grid_-6.50_-58.25",
+      "center_coordinates": "-6.3750, -58.1250",
+      "detection_count": 1,
+      "unique_dates": 1,
+      "mean_frp": 10.88,
+      "max_frp": 10.88,
+      "recent_count": 0,
+      "latest_detection_time": "2026-12-23T16:58:00+00:00",
+      "priority_score": 8.41,
+      "priority_label": "Low Priority",
+      "score_explanation": "Low Priority (Score: 8.41): Lower relative detection volume (1 detections) and limited recent activity."
+    }
+  ],
+  "artifacts": {
+    "daily_fire_activity": "/home/runner/work/ForestSentinel/ForestSentinel/reports/charts/20261228_064404/daily_fire_activity.png",
+    "hourly_activity": "/home/runner/work/ForestSentinel/ForestSentinel/reports/charts/20261228_064404/hourly_activity.png",
+    "confidence_distribution": "/home/runner/work/ForestSentinel/ForestSentinel/reports/charts/20261228_064404/confidence_distribution.png",
+    "frp_distribution": "/home/runner/work/ForestSentinel/ForestSentinel/reports/charts/20261228_064404/frp_distribution.png",
+    "brightness_distribution": "/home/runner/work/ForestSentinel/ForestSentinel/reports/charts/20261228_064404/brightness_distribution.png",
+    "outlier_boxplots": "/home/runner/work/ForestSentinel/ForestSentinel/reports/charts/20261228_064404/outlier_boxplots.png",
+    "day_night_distribution": "/home/runner/work/ForestSentinel/ForestSentinel/reports/charts/20261228_064404/day_night_distribution.png",
+    "satellite_sensor_distribution": "/home/runner/work/ForestSentinel/ForestSentinel/reports/charts/20261228_064404/satellite_sensor_distribution.png",
+    "hotspot_priority_distribution": "/home/runner/work/ForestSentinel/ForestSentinel/reports/charts/20261228_064404/hotspot_priority_distribution.png",
+    "fire_activity_map": "/home/runner/work/ForestSentinel/ForestSentinel/reports/charts/20261228_064404/fire_activity_map.html"
+  },
+  "scientific_limitation_statement": "NASA FIRMS records active-fire detections or thermal anomalies. A detection alone does not prove a confirmed wildfire. The Fire Activity Priority Score is an analytical ranking based on stored detections, not a wildfire prediction or official emergency warning."
+}
